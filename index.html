@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爱诊 Meroy · 模块化宠物移动照护系统 —— 文献综述报告 v1.0</title>
+<style>
+:root{
+  --bg:#0b0c0f; --bg2:#101218; --panel:#14161c; --panel2:#191c24;
+  --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.14);
+  --tx:#eceef2; --tx2:#a9b0bd; --tx3:#767d8c;
+  --gold:#e9b75c; --gold2:#f4d79b; --teal:#5fd3c4; --rose:#e88a8a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--tx);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",-apple-system,sans-serif;
+  line-height:1.7; -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 15% -8%, rgba(233,183,92,.10), transparent 60%),
+                   radial-gradient(800px 460px at 88% 4%, rgba(95,211,196,.07), transparent 62%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1160px;margin:0 auto;padding:0 26px}
+a{color:inherit;text-decoration:none}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(11,12,15,.82);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{font-weight:800;letter-spacing:.06em;font-size:14px;color:var(--gold);white-space:nowrap}
+.brand small{color:var(--tx3);font-weight:400;letter-spacing:0;margin-left:8px;font-size:11.5px}
+.nlinks{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nlinks a{font-size:12.5px;color:var(--tx2);padding:6px 10px;border-radius:7px;transition:.2s}
+.nlinks a:hover{background:rgba(255,255,255,.06);color:var(--tx)}
+
+/* hero */
+header.hero{padding:86px 0 56px;position:relative;overflow:hidden}
+.hero .kick{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.18em;
+  color:var(--gold);border:1px solid rgba(233,183,92,.3);background:rgba(233,183,92,.07);
+  padding:6px 14px;border-radius:999px;margin-bottom:26px;text-transform:uppercase}
+.hero h1{font-size:47px;line-height:1.18;letter-spacing:-.02em;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold),var(--gold2) 55%,#fff2d6);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{margin-top:16px;font-size:15.5px;color:var(--tx2);max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{font-size:12px;color:var(--tx2);border:1px solid var(--line2);background:rgba(255,255,255,.03);
+  padding:6px 12px;border-radius:999px}
+.chip b{color:var(--gold);font-weight:700}
+.kw{margin-top:22px;font-size:12px;color:var(--tx3);letter-spacing:.02em;line-height:2}
+.kw span{color:var(--tx2)}
+.kw i{color:var(--gold);font-style:normal;margin:0 8px;opacity:.6}
+
+/* stats */
+section.stats{padding:8px 0 20px}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.stat{background:linear-gradient(180deg,var(--panel),rgba(20,22,28,.6));border:1px solid var(--line);
+  border-radius:14px;padding:18px 16px;position:relative;overflow:hidden;min-height:112px}
+.stat:before{content:"";position:absolute;inset:0 0 auto 0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,183,92,.5),transparent)}
+.stat .ic{font-size:13px;color:var(--tx3);margin-bottom:6px}
+.stat b{display:block;font-size:29px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;
+  background:linear-gradient(180deg,#fff,#cdd3de);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat b.rng{font-size:18.5px;letter-spacing:0}
+.stat span{font-size:11.5px;color:var(--tx3);letter-spacing:.02em;display:block;margin-top:2px}
+
+/* generic section */
+section.blk{padding:64px 0;border-top:1px solid var(--line)}
+.sh{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-bottom:30px}
+.sh .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sh .no{font-size:11px;letter-spacing:.2em;color:var(--gold);border:1px solid rgba(233,183,92,.28);
+  padding:4px 9px;border-radius:5px}
+.sh h2{font-size:26px;letter-spacing:-.01em;font-weight:750}
+.sh p{color:var(--tx3);font-size:13px;max-width:640px}
+
+/* 命题重构 */
+.thesis{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-size:16.5px;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.card h3:before{content:"";width:4px;height:15px;border-radius:2px;background:var(--gold)}
+.card p{font-size:13.5px;color:var(--tx2)}
+.card p+p{margin-top:10px}
+.swap{display:flex;align-items:center;gap:14px;margin:18px 0;flex-wrap:wrap}
+.swap .old{font-size:13px;color:var(--tx3);text-decoration:line-through;text-decoration-color:rgba(232,138,138,.55)}
+.swap .arr{color:var(--gold)}
+.swap .new{font-size:13.5px;color:var(--gold2);font-weight:600}
+.scen{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+.scen .s{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.scen .s .t{font-size:13.5px;font-weight:650;color:var(--tx);margin-bottom:6px}
+.scen .s .d{font-size:12px;color:var(--tx3);line-height:1.65}
+.scen .s .m{margin-top:10px;font-size:11px;color:var(--teal)}
+
+/* svg block */
+.diagram{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 18px 14px;margin-top:22px}
+.diagram svg{width:100%;height:auto;display:block}
+.dcap{font-size:11.5px;color:var(--tx3);margin-top:10px;text-align:center}
+
+/* pillars */
+.pils{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pil{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 16px;position:relative}
+.pil-no{font-size:11px;color:var(--gold);letter-spacing:.14em;margin-bottom:8px}
+.pil-k{font-size:11px;color:var(--tx3);letter-spacing:.2em;margin-bottom:8px}
+.pil h4{font-size:14px;line-height:1.45;margin-bottom:12px;font-weight:650}
+.pil ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.pil li{font-size:11.8px;color:var(--tx2);padding-left:12px;position:relative;line-height:1.6}
+.pil li:before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.7}
+
+/* gaps */
+.gaps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.gap-pr{display:inline-block;font-size:10.5px;letter-spacing:.1em;padding:3px 9px;border-radius:999px;margin-bottom:10px}
+.gap-hi .gap-pr{background:rgba(232,138,138,.14);color:#f0a3a3;border:1px solid rgba(232,138,138,.3)}
+.gap-mid .gap-pr{background:rgba(233,183,92,.13);color:var(--gold2);border:1px solid rgba(233,183,92,.3)}
+.gap-low .gap-pr{background:rgba(95,211,196,.12);color:var(--teal);border:1px solid rgba(95,211,196,.28)}
+.gap h4{font-size:14.5px;margin-bottom:9px;line-height:1.5}
+.gap p{font-size:12.6px;color:var(--tx2)}
+.gap:last-child{grid-column:1/-1}
+.gap .ev{margin-top:10px;font-size:11.8px;color:var(--tx3);border-left:2px solid var(--line2);padding-left:10px}
+
+/* filter */
+.filter{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px;
+  position:sticky;top:58px;z-index:20;background:rgba(11,12,15,.92);backdrop-filter:blur(10px);
+  padding:12px 0;border-bottom:1px solid var(--line)}
+.search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;
+  background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:8px 12px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--tx);font-size:13px;font-family:inherit}
+.search input::placeholder{color:var(--tx3)}
+.search .si{color:var(--tx3);font-size:13px}
+.pill{font-size:12px;color:var(--tx2);background:var(--panel);border:1px solid var(--line2);
+  border-radius:999px;padding:6px 13px;cursor:pointer;transition:.18s;font-family:inherit}
+.pill:hover{color:var(--tx);border-color:rgba(233,183,92,.4)}
+.pill.on{background:rgba(233,183,92,.14);border-color:rgba(233,183,92,.55);color:var(--gold2)}
+
+/* group sec */
+.gsec{margin-bottom:56px;scroll-margin-top:120px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;
+  padding:0 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.gcode{font-size:10.5px;letter-spacing:.18em;color:var(--gold);margin-bottom:8px}
+.ghead h2{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.gdesc{font-size:12.8px;color:var(--tx3);margin-top:7px;max-width:660px}
+.gcount{text-align:right;white-space:nowrap}
+.gcount b{font-size:28px;font-weight:800;color:var(--gold);letter-spacing:-.03em}
+.gcount span{font-size:11px;color:var(--tx3);margin-left:3px}
+
+/* ref card */
+.ref{background:linear-gradient(180deg,var(--panel),rgba(17,19,25,.55));border:1px solid var(--line);
+  border-radius:14px;padding:20px 22px;margin-bottom:11px;transition:.2s}
+.ref:hover{border-color:rgba(233,183,92,.28);background:linear-gradient(180deg,#161922,rgba(19,21,28,.6))}
+.ref-top{display:flex;gap:14px;align-items:flex-start}
+.ref-no{font-size:11.5px;font-weight:700;color:var(--gold);background:rgba(233,183,92,.1);
+  border:1px solid rgba(233,183,92,.26);border-radius:7px;padding:4px 8px;white-space:nowrap;margin-top:2px;
+  font-variant-numeric:tabular-nums}
+.ref-hd{flex:1;min-width:0}
+.ref-hd h3{font-size:14.8px;line-height:1.5;font-weight:650;letter-spacing:-.005em}
+.ref-meta{font-size:11.8px;color:var(--teal);margin-top:6px;line-height:1.7}
+.ref-meta .doi{color:var(--tx3)}
+.ref-au{font-size:11.5px;color:var(--tx3);margin-top:4px;line-height:1.65}
+.ref-au .sep{opacity:.5;margin:0 4px}
+.lvl{font-size:10.5px;padding:4px 9px;border-radius:6px;white-space:nowrap;letter-spacing:.02em;margin-top:2px}
+.lvl-sci{background:rgba(120,170,255,.11);color:#9dbcff;border:1px solid rgba(120,170,255,.26)}
+.lvl-ssci{background:rgba(180,150,255,.11);color:#c2a9ff;border:1px solid rgba(180,150,255,.26)}
+.lvl-top{background:rgba(233,183,92,.13);color:var(--gold2);border:1px solid rgba(233,183,92,.34)}
+.lvl-cssci{background:rgba(240,150,150,.11);color:#f2b0b0;border:1px solid rgba(240,150,150,.26)}
+.lvl-thesis{background:rgba(95,211,196,.1);color:var(--teal);border:1px solid rgba(95,211,196,.24)}
+.lvl-std{background:rgba(150,220,140,.11);color:#a6e09a;border:1px solid rgba(150,220,140,.26)}
+.lvl-conf{background:rgba(255,255,255,.05);color:var(--tx2);border:1px solid var(--line2)}
+.lvl-other{background:rgba(255,255,255,.04);color:var(--tx3);border:1px solid var(--line)}
+
+.four{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:16px;
+  background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.f{background:rgba(14,16,21,.75);padding:13px 15px}
+.f-key{background:rgba(233,183,92,.055)}
+.fk{display:block;font-size:10.5px;letter-spacing:.16em;color:var(--tx3);margin-bottom:6px}
+.f-key .fk{color:var(--gold)}
+.f p{font-size:12.4px;color:var(--tx2);line-height:1.75}
+.f-key p{color:#e4e7ee}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:10.5px;color:var(--tx3);background:rgba(255,255,255,.035);
+  border:1px solid var(--line);border-radius:5px;padding:2px 8px}
+
+/* table */
+table.res{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.6px}
+table.res th{text-align:left;font-size:10.5px;letter-spacing:.16em;color:var(--tx3);
+  font-weight:500;padding:10px 12px;border-bottom:1px solid var(--line2)}
+table.res td{padding:11px 12px;border-bottom:1px solid var(--line);color:var(--tx2);vertical-align:top}
+table.res tr:hover td{background:rgba(255,255,255,.02)}
+.rc{font-size:10.5px;color:var(--gold);border:1px solid rgba(233,183,92,.24);
+  background:rgba(233,183,92,.07);border-radius:5px;padding:2px 7px;white-space:nowrap}
+.rn{color:var(--tx);font-weight:550}
+.ry{font-size:11.5px;color:var(--tx3);white-space:nowrap}
+
+/* ideas */
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.idea{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.idea .stars{font-size:12px;color:var(--gold);letter-spacing:2px;margin-bottom:9px}
+.idea h4{font-size:14.5px;margin-bottom:9px;line-height:1.5}
+.idea p{font-size:12.5px;color:var(--tx2)}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rchip{font-size:10.5px;color:var(--teal);border:1px solid rgba(95,211,196,.24);
+  background:rgba(95,211,196,.07);border-radius:5px;padding:2px 8px}
+
+/* conclusion */
+.concl{background:linear-gradient(135deg,rgba(233,183,92,.07),rgba(95,211,196,.045));
+  border:1px solid rgba(233,183,92,.2);border-radius:16px;padding:26px 28px}
+.concl h3{font-size:15px;color:var(--gold2);margin-bottom:14px;letter-spacing:.02em}
+.concl ol{margin-left:18px;display:flex;flex-direction:column;gap:9px}
+.concl li{font-size:13px;color:var(--tx2);line-height:1.75}
+
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.vbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.vbox h4{font-size:13.5px;margin-bottom:10px;color:var(--gold2);letter-spacing:.02em}
+.vbox p{font-size:12.4px;color:var(--tx2);line-height:1.8}
+.vbox p+p{margin-top:8px}
+.vbox .q{font-size:11.8px;color:var(--tx3);border-left:2px solid var(--line2);padding-left:10px;margin-top:10px}
+.vlist{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:2px}
+.vlist li{font-size:12.4px;color:var(--tx2);padding-left:15px;position:relative;line-height:1.7}
+.vlist li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.75}
+.vlist b{color:var(--tx)}
+footer{border-top:1px solid var(--line);padding:38px 0 56px;margin-top:30px}
+footer .frow{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:11.5px;color:var(--tx3);line-height:1.9}
+footer b{color:var(--tx2);font-weight:600}
+
+@media(max-width:1000px){
+ .grid6{grid-template-columns:repeat(3,1fr)}
+ .thesis,.pils,.gaps,.ideas{grid-template-columns:1fr}
+ .four{grid-template-columns:1fr}
+ .hero h1{font-size:34px}
+ .scen{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .grid6{grid-template-columns:repeat(2,1fr)}
+ .ref-top{flex-direction:column;gap:8px}
+ .lvl{align-self:flex-start}
+ .nlinks{display:none}
+ .hero h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <div class="brand">爱诊 MEROY<small>文献综述 v1.0</small></div>
+  <div class="nlinks">
+    <a href="#thesis">命题重构</a>
+    <a href="#pillars">六条证据链</a>
+    <a href="#gaps">研究空白</a>
+    <a href="#refs">文献目录</a>
+    <a href="#res">数据资源</a>
+    <a href="#ideas">开题建议</a>
+    <a href="#verify">核验记录</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kick">Literature Review · 毕业设计开题支撑</div>
+  <h1>从「移动代诊车」到<br><em>模块化宠物照护舱体平台</em></h1>
+  <p class="sub">
+    基于作品集项目一「爱诊 Meroy」的深化：服务范围从「宠物诊疗」扩展为<strong>日常照护 + 医护场景</strong>的同一条服务链，
+    放大舱体的模块化属性、弱化底盘车的产品叙事，以<strong>居家宠物窝 / 聚会宠物休息区（集群模组）/ 社区宠物医院候诊舱</strong>三类场景打通，
+    并把「宠物经济 · 单身经济 · 银发经济」的政策导向落到服务流程上。
+  </p>
+  <div class="chips">
+    <span class="chip"><b>52</b> 条文献</span>
+    <span class="chip"><b>2007–2026</b> 年份跨度</span>
+    <span class="chip">中文 <b>6</b> / 英文 <b>46</b></span>
+    <span class="chip">SCI/SCIE <b>32</b> · SSCI <b>4</b></span>
+    <span class="chip">顶刊/奠基 <b>4</b> · 学位论文 <b>4</b></span>
+    <span class="chip">国家标准 <b>1</b> · 会议 <b>4</b></span>
+    <span class="chip">中文 <b>4/5</b> 获知网印证</span>
+  </div>
+  <div class="kw">
+    关键词 <i>/</i> <span>Modular Product Architecture</span> <i>·</i> <span>Feline-Friendly / Low-Stress Handling</span> <i>·</i> <span>Service Blueprint</span> <i>·</i> <span>Animal-Computer Interaction</span> <i>·</i> <span>Product-Service System</span> <i>·</i> <span>Pet Economy · Silver Economy</span> <i>·</i> <span>GB/T 45295-2025</span>
+  </div>
+</div></header>
+
+<section class="stats"><div class="wrap">
+  <div class="grid6">
+    <div class="stat"><div class="ic">▣ 条目</div><b>52</b><span>精筛文献</span></div>
+    <div class="stat"><div class="ic">◷ 跨度</div><b class="rng">2007 – 2026</b><span>十九年证据链</span></div>
+    <div class="stat"><div class="ic">◈ 顶刊</div><b>4</b><span>Annual Review / IJRR / CMR</span></div>
+    <div class="stat"><div class="ic">◇ 中文</div><b>6</b><span>CSSCI · 学位论文 · 国标</span></div>
+    <div class="stat"><div class="ic">▤ 近三年</div><b>15</b><span>2024–2026 新增证据</span></div>
+    <div class="stat"><div class="ic">✓ 核验</div><b>2 轮</b><span>交叉核验 · 0 撤稿</span></div>
+  </div>
+</div></section>
+
+<!-- 命题重构 -->
+<section class="blk" id="thesis"><div class="wrap">
+  <div class="sh"><div class="row"><span class="no">01</span><h2>命题重构：底盘退位，舱体上前</h2></div>
+    <p>老师的意见不是「换个造型」，而是换掉设计对象的主语。以下三件事决定了毕设与作品集项目一的差别。</p></div>
+
+  <div class="thesis">
+    <div class="card">
+      <h3>设计对象的主语变了</h3>
+      <div class="swap">
+        <span class="old">一台会自己跑的代诊车</span>
+        <span class="arr">→</span>
+        <span class="new">一套可拼装的宠物照护舱体平台</span>
+      </div>
+      <p>项目一把「底盘车上门接宠物」当作核心叙事，于是造型、机构、甚至交互都被车的逻辑绑住。老师要求把底盘降级为
+      <strong>「移动模组」的一种</strong>——它可以是低速底盘车、可以是无人机挂架、可以是人力推车，甚至可以是医院里的固定基座。</p>
+      <p>这样一来，设计的主战场从「车怎么跑」回到<strong>「舱怎么被定义、被拆、被换、被复用」</strong>：一个恒温、降噪、控味、可避光的核心舱，
+      配上可替换的功能模组与移动模组，在不同场景里长出不同的产品。</p>
+      <p>范围也变了：项目一只解决「去医院」这一段，而宠物真正的生活发生在日常——吃饭、睡觉、独处、出门、寄养。
+      所以舱体首先是一件<strong>日常照护的载体</strong>，只在需要时才切换成候诊单元。这也是为什么要引入福利学与居家环境研究（H1–H6），
+      而不只是兽医文献。</p>
+    </div>
+    <div class="card">
+      <h3>三个场景，一套模组</h3>
+      <p>场景不是三个产品，而是同一套模块体系的三种「配置解」。这既是模块化设计的经济性论证（C4 模块化函数、C3 共用性），
+      也是答辩时最容易被追问的地方——所以每个场景都要给出<strong>模组配置表 + 服务蓝图 + 触点清单</strong>。</p>
+      <p>寄养、美容、出行这些非医疗场景不另开一套产品，而是同一舱体换模组——这正是「日常照护 + 医护」应当被讲成<strong>一条服务链</strong>、而不是两个产品的原因。</p>
+      <div class="scen">
+        <div class="s"><div class="t">社区宠物医院<br>候诊舱</div>
+          <div class="d">到院后不进入公共候诊区，直接进入独立舱位等待；猫犬分区由模组而非墙体实现。</div>
+          <div class="m">核心舱 + 隔离模组 + 固定基座</div></div>
+        <div class="s"><div class="t">居家<br>宠物窝</div>
+          <div class="d">平时是家具的一部分，占据客厅核心区；异常时同一舱体转为「移动候诊室」。</div>
+          <div class="m">核心舱 + 监测模组 + 静置底座</div></div>
+        <div class="s"><div class="t">聚会<br>宠物休息区</div>
+          <div class="d">多舱体集群摆放，形成临时宠物休息区；靠集群而非单舱解决社交与看管。</div>
+          <div class="m">核心舱 ×N + 集群连接件 + 共享电源</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="diagram">
+    <svg viewBox="0 0 1080 330" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e9b75c" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#e9b75c" stop-opacity=".05"/>
+        </linearGradient>
+      </defs>
+      <!-- layer labels -->
+      <text x="24" y="46" fill="#767d8c" font-size="11" letter-spacing="3">M O D U L E   L A Y E R</text>
+      <!-- function modules -->
+      <g>
+        <text x="24" y="86" fill="#a9b0bd" font-size="12">功能模组</text>
+        <rect x="24" y="100" width="118" height="42" rx="9" fill="#191c24" stroke="rgba(255,255,255,.14)"/>
+        <text x="83" y="126" fill="#eceef2" font-size="12" text-anchor="middle">监测 / 摄像</text>
+        <rect x="24" y="150" width="118" height="42" rx="9" fill="#191c24" stroke="rgba(255,255,255,.14)"/>
+        <text x="83" y="176" fill="#eceef2" font-size="12" text-anchor="middle">消毒 / 控味</text>
+        <rect x="24" y="200" width="118" height="42" rx="9" fill="#191c24" stroke="rgba(255,255,255,.14)"/>
+        <text x="83" y="226" fill="#eceef2" font-size="12" text-anchor="middle">喂食 / 饮水</text>
+      </g>
+      <!-- core pod -->
+      <rect x="196" y="86" width="200" height="176" rx="20" fill="url(#gd)" stroke="rgba(233,183,92,.45)"/>
+      <text x="296" y="122" fill="#f4d79b" font-size="12" letter-spacing="2" text-anchor="middle">CORE POD</text>
+      <text x="296" y="164" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">核心舱</text>
+      <text x="296" y="192" fill="#a9b0bd" font-size="11.5" text-anchor="middle">恒温 · 降噪 · 控味 · 避光</text>
+      <text x="296" y="214" fill="#a9b0bd" font-size="10.8" text-anchor="middle">统一机械 / 供电 / 数据接口</text>
+      <text x="296" y="240" fill="#5fd3c4" font-size="11" text-anchor="middle">所有场景共用同一舱体</text>
+      <!-- mobility modules -->
+      <g>
+        <text x="448" y="86" fill="#a9b0bd" font-size="12">移动模组（可选）</text>
+        <rect x="448" y="100" width="132" height="42" rx="9" fill="#191c24" stroke="rgba(95,211,196,.35)"/>
+        <text x="514" y="126" fill="#eceef2" font-size="12" text-anchor="middle">低速底盘车</text>
+        <rect x="448" y="150" width="132" height="42" rx="9" fill="#191c24" stroke="rgba(95,211,196,.35)"/>
+        <text x="514" y="176" fill="#eceef2" font-size="12" text-anchor="middle">无人机挂架</text>
+        <rect x="448" y="200" width="132" height="42" rx="9" fill="#191c24" stroke="rgba(95,211,196,.35)"/>
+        <text x="514" y="226" fill="#eceef2" font-size="11" text-anchor="middle">推车 / 固定基座</text>
+      </g>
+      <!-- arrows -->
+      <path d="M142 121 L192 121" stroke="rgba(233,183,92,.5)" stroke-width="1.4" marker-end="url(#a1)"/>
+      <path d="M142 171 L192 171" stroke="rgba(233,183,92,.5)" stroke-width="1.4"/>
+      <path d="M142 221 L192 221" stroke="rgba(233,183,92,.5)" stroke-width="1.4"/>
+      <path d="M400 140 L444 140" stroke="rgba(95,211,196,.5)" stroke-width="1.4"/>
+      <path d="M400 171 L444 171" stroke="rgba(95,211,196,.5)" stroke-width="1.4"/>
+      <path d="M400 202 L444 202" stroke="rgba(95,211,196,.5)" stroke-width="1.4"/>
+      <!-- scenarios -->
+      <text x="640" y="86" fill="#a9b0bd" font-size="12">场景配置解</text>
+      <path d="M580 171 L636 171" stroke="rgba(255,255,255,.2)" stroke-width="1.4"/>
+      <rect x="640" y="96" width="416" height="50" rx="10" fill="#14161c" stroke="rgba(255,255,255,.1)"/>
+      <text x="662" y="126" fill="#eceef2" font-size="12.5">社区宠物医院候诊舱</text>
+      <text x="1032" y="126" fill="#767d8c" font-size="10" text-anchor="end">核心舱 + 隔离 + 固定基座</text>
+      <rect x="640" y="158" width="416" height="50" rx="10" fill="#14161c" stroke="rgba(255,255,255,.1)"/>
+      <text x="662" y="188" fill="#eceef2" font-size="12.5">居家宠物窝</text>
+      <text x="1032" y="188" fill="#767d8c" font-size="10" text-anchor="end">核心舱 + 监测 + 静置底座</text>
+      <rect x="640" y="220" width="416" height="50" rx="10" fill="#14161c" stroke="rgba(255,255,255,.1)"/>
+      <text x="662" y="250" fill="#eceef2" font-size="12.5">聚会宠物休息区（集群）</text>
+      <text x="1032" y="250" fill="#767d8c" font-size="10" text-anchor="end">核心舱 ×N + 集群连接件</text>
+      <text x="24" y="296" fill="#767d8c" font-size="11">※ 底盘车只出现在「移动模组」一格，与无人机、推车、固定基座并列 —— 这是本毕设与作品集项目一最关键的分野。</text>
+    </svg>
+    <div class="dcap">图 1　三级模块体系：功能模组 × 核心舱 × 移动模组 → 三类场景配置解</div>
+  </div>
+</div></section>
+
+<!-- 证据链 -->
+<section class="blk" id="pillars"><div class="wrap">
+  <div class="sh"><div class="row"><span class="no">02</span><h2>六条证据链：为什么这个选题站得住</h2></div>
+    <p>每条链对应开题报告里一个必答问题，括号内编号可在下方文献目录检索。</p></div>
+  <div class="pils"><div class="pil"><div class="pil-no">01</div><div class="pil-k">痛点 · 医护侧</div>
+        <h4>就诊应激是可测量、可干预的临床变量</h4><ul><li>2/3 候诊犬有 &gt;20% 时间表现应激（A5）</li><li>主人对犬应激存在系统性低估（A5）</li><li>环境改造「不必昂贵」（A2 / A3）</li></ul></div><div class="pil"><div class="pil-no">02</div><div class="pil-k">场景 · 日常侧</div>
+        <h4>日常照护的质量，决定它何时需要就医</h4><ul><li>福利标准已从「无病」转向「值得过的一生」（H1）</li><li>猫的环境需求在家庭中常未被满足（H4）</li><li>「宠物友好」住房仍附加费用门槛（H5）</li></ul></div><div class="pil"><div class="pil-no">03</div><div class="pil-k">需求</div>
+        <h4>空巢青年与银发照护者构成双主力</h4><ul><li>90% 以上空巢青年使用拟亲属称谓（B6）</li><li>18% 养宠人一年内无法获得所需诊疗（B3）</li><li>流程摩擦独立预测主人压力 β=0.25（B4）</li></ul></div><div class="pil"><div class="pil-no">04</div><div class="pil-k">方法</div>
+        <h4>模块化 = 差异化 × 标准化的权衡</h4><ul><li>13 步平台概念开发流程（C5）</li><li>模块度可层级优化（C2）</li><li>连接件—驱动器—同质性三要素（C8）</li></ul></div><div class="pil"><div class="pil-no">05</div><div class="pil-k">载体</div>
+        <h4>底盘只是移动模组之一</h4><ul><li>底盘 + 载具 + 传感三层解耦（D1）</li><li>圆润轮廓提升感知安全（D2）</li><li>动物与自主移动系统的五类冲突（D7）</li></ul></div><div class="pil"><div class="pil-no">06</div><div class="pil-k">流程</div>
+        <h4>服务蓝图是流程设计的通用语</h4><ul><li>可见线 / 互动线 / 失败点（E1）</li><li>81 篇旅程图研究、76.5% 近十年（E3）</li><li>国标拆解 16 个诊疗环节（G1）</li></ul></div></div>
+</div></section>
+
+<!-- 空白 -->
+<section class="blk" id="gaps"><div class="wrap">
+  <div class="sh"><div class="row"><span class="no">03</span><h2>五个研究空白：毕设的「新」在哪里</h2></div>
+    <p>空白不是「没人做过」，而是「证据链在这里断了」。每一条都给出断裂点的证据。</p></div>
+  <div class="gaps"><div class="gap gap-hi"><div class="gap-pr">极高</div>
+        <h4>空白一：日常照护与医护之间，缺一个「连续空间」</h4><p>应激干预被放在「诊所内环境改造」（A2/A3）或「药物」（A6）两端，居家日常（H1/H4）自成一套、就医途中自成一套；没有任何研究把「同一空间在居家—在途—候诊之间保持连续」当作设计对象。</p><p class="ev">证据：A3 明确「改动不必是结构性的」，说明空间手段有效；H4 指出猫的环境需求在家里就常未被满足；两者之间缺一个可携带的中性空间。</p></div><div class="gap gap-hi"><div class="gap-pr">极高</div>
+        <h4>空白二：模块化文献没有「以动物为第一用户」的划分准则</h4><p>模块化研究集中在机械（C1/C6）、产品族（C3/C5）与机器人硬件（C7/C8），其划分依据是功能、装配与生命周期；«以活体动物的行为与感官约束»为约束条件的模块划分准则尚未建立。</p><p class="ev">证据：C8 的三要素框架只讨论连接件/驱动器/同质性；F2 提出「选择与控制」是福利指标，但未落到模块边界。</p></div><div class="gap gap-mid"><div class="gap-pr">较高</div>
+        <h4>空白三：同一舱体跨载体迁移的接口与服务连续性</h4><p>地面机器人（D1/D2）与无人机（D4/D5）研究分属两个技术栈，各自优化；«同一个舱体今天上底盘、明天挂无人机»所需的机械/电气/数据接口与责任划分，几乎没有研究。</p><p class="ev">证据：距此最近的是 D7（AutomotiveUI’25）——它系统梳理了动物与自主移动系统的五类冲突，但落点在「动物如何应对系统」，未触及载体互换与责任划分；D1 的三层解耦也止于同一底盘内部。</p></div><div class="gap gap-mid"><div class="gap-pr">较高</div>
+        <h4>空白四：宠物医疗的服务设计几乎空白，国标也不覆盖「到家」这一段</h4><p>国内宠物医院研究多停在空间与家具（B7/B8）；GB/T 45295-2025 规范的是机构内部 8 个科室区，«从家门口到诊室»这段旅程不在任何标准之内。</p><p class="ev">证据：G1 的适用对象是「宠物诊疗机构」；E3 指出旅程地图方法本身尚不规范，需自建。</p></div><div class="gap gap-low"><div class="gap-pr">中等</div>
+        <h4>空白五：集群化模组在公共空间的冲突管理</h4><p>聚会/社区场景下多个舱体同时在场，涉及空间占用、噪声、动物间相互刺激与「谁在看管」的责任问题；现有接受度研究（D2/D3）针对单个机器人，未涉及集群。</p><p class="ev">证据：D3 的 roboreadiness 只评估单体；C7 讨论集群能力但不涉及社会冲突。</p></div></div>
+</div></section>
+
+<!-- 目录 -->
+<section class="blk" id="refs"><div class="wrap">
+  <div class="sh"><div class="row"><span class="no">04</span><h2>文献目录 · 52 条</h2></div>
+    <p>统一字段：问题 / 方法 / 数据 / 核心数据，并标注出处、年份、级别与 DOI。所有条目已通过 Crossref 与期刊页面核对卷期页码。</p></div>
+
+  <div class="filter">
+    <div class="search"><span class="si">⌕</span><input id="q" type="text" placeholder="搜索标题、作者、期刊、关键词…"></div>
+    <button class="pill on" data-g="all">全部</button>
+    <button class="pill" data-g="A">A · 痛点成立</button><button class="pill" data-g="B">B · 需求成立</button><button class="pill" data-g="C">C · 方法成立</button><button class="pill" data-g="D">D · 载体成立</button><button class="pill" data-g="E">E · 流程成立</button><button class="pill" data-g="F">F · 交互成立</button><button class="pill" data-g="G">G · 合规与可持续</button><button class="pill" data-g="H">H · 场景扩容</button>
+  </div>
+
+  
+    <section class="gsec" id="gA">
+      <div class="ghead">
+        <div>
+          <div class="gcode">A · 痛点成立</div>
+          <h2>宠物就诊应激与候诊体验</h2>
+          <p class="gdesc">回答「为什么要做移动照护舱」——应激不是感受问题，是可测量、可干预的临床变量。</p>
+        </div>
+        <div class="gcount"><b>7</b><span>条</span></div>
+      </div>
+      <div class="reflist">
+    <article class="ref" data-g="A">
+      <div class="ref-top">
+        <div class="ref-no">A1</div>
+        <div class="ref-hd">
+          <h3>AAFP and ISFM Feline-Friendly Handling Guidelines</h3>
+          <div class="ref-meta">Journal of Feline Medicine and Surgery · 2011 · 13(5): 364–375 · <span class="doi">DOI 10.1016/j.jfms.2011.03.012</span></div>
+          <div class="ref-au">Rodan I., Sundahl E., Carney H., Gagnon A-C., Heath S., Landsberg G., Seksel K., Yin S. <span class="sep">·</span> AAFP / ISFM 联合专家组</div>
+        </div>
+        <div class="lvl lvl-sci">SCI Q1 · 国际行业指南</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>猫的就诊频次显著低于犬。客户把「在家抓猫进航空箱 → 乘车 → 到院后面对恐惧的猫」列为减少就诊的首要原因，而临床缺少可操作的抓握与操作规范。</p></div>
+        <div class="f"><span class="fk">方法</span><p>由美国猫科医师协会（AAFP）与国际猫科医学会（ISFM）组织专家组，基于猫科行为学证据与临床共识制定分场景指南：居家准备、运输、诊室操作、抓握与最小保定。</p></div>
+        <div class="f"><span class="fk">数据</span><p>专家共识 + 猫科行为学与临床文献证据汇总（指南性文件，无原始实验样本）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>把宠物的就医过程明确拆为「运输—候诊—检查」三个可分别干预的段落；并指出应激会改变体检与化验结果、导致误诊（如糖尿病）与不必要治疗。</p></div>
+      </div>
+      <div class="tags"><span class="tag">猫友好</span><span class="tag">低应激抓握</span><span class="tag">就诊三段论</span></div>
+    </article>
+    <article class="ref" data-g="A">
+      <div class="ref-top">
+        <div class="ref-no">A2</div>
+        <div class="ref-hd">
+          <h3>Minimising Stress for Patients in the Veterinary Hospital: Why It Is Important and What Can Be Done about It</h3>
+          <div class="ref-meta">Veterinary Sciences · 2017 · 4(2): 22 · <span class="doi">DOI 10.3390/vetsci4020022</span></div>
+          <div class="ref-au">Lloyd J. <span class="sep">·</span> James Cook University</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>「零应激」不可能实现，但「低应激（low stress / fear-free）」环境如何在普通诊所低成本落地，业内普遍认为太难、太费时，缺少系统说明。</p></div>
+        <div class="f"><span class="fk">方法</span><p>综述 + 实践路径梳理：应激信号识别、抓握与保定、行为矫正、药物辅助、医院空间设计五个抓手。</p></div>
+        <div class="f"><span class="fk">数据</span><p>文献综述，汇总犬猫应激行为指标与干预清单，面向执业人员。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>提出低应激环境靠「一系列小改动」而非结构性大改造即可达成；并把「医院设计（候诊、住院）」与药物、保定并列为四大核心干预项。</p></div>
+      </div>
+      <div class="tags"><span class="tag">低应激环境</span><span class="tag">fear-free</span><span class="tag">医院设计</span></div>
+    </article>
+    <article class="ref" data-g="A">
+      <div class="ref-top">
+        <div class="ref-no">A3</div>
+        <div class="ref-hd">
+          <h3>2022 ISFM/AAFP Cat Friendly Veterinary Environment Guidelines</h3>
+          <div class="ref-meta">Journal of Feline Medicine and Surgery · 2022 · 24(11): 1133–1163 · <span class="doi">DOI 10.1177/1098612x221128763</span></div>
+          <div class="ref-au">Taylor S., St Denis K., Collins S., Dowgray N., Ellis S.L.H., Heath S., Rodan I., Ryan L. <span class="sep">·</span> ISFM / AAFP 联合专家组</div>
+        </div>
+        <div class="lvl lvl-sci">SCI Q1 · 国际行业指南</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>诊所环境中其他猫、其他物种、气味、噪声、视线、表面材质等因素具体如何影响猫的应激，缺少落到空间层面的设计指引。</p></div>
+        <div class="f"><span class="fk">方法</span><p>国际专家组指南：以减少跨物种/同类暴露为前提，按猫的感官特性与物种特有行为，对候诊室、诊室、住院部逐区给出环境改造建议。</p></div>
+        <div class="f"><span class="fk">数据</span><p>指南条目 + 共识性建议（按证据强度分级表述）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>核心结论是「减少暴露 + 按猫的感官做调整」，且明确「改动不必是结构性的，也不必昂贵」——为低成本模块化舱体提供了直接依据。</p></div>
+      </div>
+      <div class="tags"><span class="tag">环境改造</span><span class="tag">感官设计</span><span class="tag">候诊/住院分区</span></div>
+    </article>
+    <article class="ref" data-g="A">
+      <div class="ref-top">
+        <div class="ref-no">A4</div>
+        <div class="ref-hd">
+          <h3>A Review on Mitigating Fear and Aggression in Dogs and Cats in a Veterinary Setting</h3>
+          <div class="ref-meta">Animals · 2021 · 11(1): 158 · <span class="doi">DOI 10.3390/ani11010158</span></div>
+          <div class="ref-au">Riemer S., Heritier C., Windschnurer I., Pratsch L., Arhant C., Affenzeller N. <span class="sep">·</span> University of Veterinary Medicine Vienna / University of Bern</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录 · 综述</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>高比例犬猫在就诊时恐惧、并可能升级为攻击。哪些因素贡献了负面情绪、哪些干预真正有证据，缺少系统梳理。</p></div>
+        <div class="f"><span class="fk">方法</span><p>叙述性综述，按场景逐项评估证据：候诊区布置、检查与处置方式、抓握手法、高价值食物/玩具、脱敏与反条件化、注射疼痛管理。</p></div>
+        <div class="f"><span class="fk">数据</span><p>汇总各干预措施的现有证据强度（强/中/弱）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>候诊区的「空间隔断」与「为航空箱设置抬高位置」被列为核心布置手段；最小保定优于强制保定；全程提供高价值食物可建立正向联想。</p></div>
+      </div>
+      <div class="tags"><span class="tag">恐惧与攻击</span><span class="tag">空间隔断</span><span class="tag">航空箱抬高</span></div>
+    </article>
+    <article class="ref" data-g="A">
+      <div class="ref-top">
+        <div class="ref-no">A5</div>
+        <div class="ref-hd">
+          <h3>The assessment of dog welfare in the waiting room of a veterinary clinic</h3>
+          <div class="ref-meta">Animal Welfare · 2015 · 24(3): 299–305 · <span class="doi">DOI 10.7120/09627286.24.3.299</span></div>
+          <div class="ref-au">Mariti C., Raspanti E., Zilocchi M., Carlone B., Gazzano A. <span class="sep">·</span> University of Pisa</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>犬在宠物诊所候诊室的实际福利状态，缺少多模态、非侵入式的量化评估。</p></div>
+        <div class="f"><span class="fk">方法</span><p>45 只犬在候诊室各录像 3 分钟；采用系统视频行为分析 + 两级总体评分（兽医行为学专家评分、主人评分），比较二者一致性。</p></div>
+        <div class="f"><span class="fk">数据</span><p>45 只犬 × 3 min 视频样本；专家与主人双评分。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>2/3 的犬有超过 20% 的时间表现出至少一项应激指标；53.3% 出现 4 项及以上应激行为；专家判定 28.9% 属于「高应激」；主人与专家评分一致性很低（主人系统性低估）。</p></div>
+      </div>
+      <div class="tags"><span class="tag">候诊室</span><span class="tag">45只犬</span><span class="tag">28.9%高应激</span></div>
+    </article>
+    <article class="ref" data-g="A">
+      <div class="ref-top">
+        <div class="ref-no">A6</div>
+        <div class="ref-hd">
+          <h3>Effects of a single preappointment dose of gabapentin on signs of stress in cats during transportation and veterinary examination</h3>
+          <div class="ref-meta">Journal of the American Veterinary Medical Association · 2017 · 251(10): 1175–1181 · <span class="doi">DOI 10.2460/javma.251.10.1175</span></div>
+          <div class="ref-au">van Haaften K.A., Eichstadt Forsythe L.R., Stelow E.A., Bain M.J. <span class="sep">·</span> University of California, Davis</div>
+        </div>
+        <div class="lvl lvl-sci">SCI Q1</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>猫在运输与检查过程中的应激，能否通过单次口服药物有效缓解？环境干预之外是否还有可量化的补充手段？</p></div>
+        <div class="f"><span class="fk">方法</span><p>随机、盲法、交叉临床试验。20 只健康家猫，分别接受 100 mg 加巴喷丁或安慰剂，出发前 90 分钟口服，两次就诊间隔 1 周。</p></div>
+        <div class="f"><span class="fk">数据</span><p>20 只猫 × 2 次就诊；主人应激评分、兽医操作依从性评分、标准化体检与血压。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>单次 100 mg（13.0–29.4 mg/kg）可显著降低运输与检查中的应激表现、提高操作依从性——证明「应激是一个可被干预的变量」，可与环境手段叠加。</p></div>
+      </div>
+      <div class="tags"><span class="tag">加巴喷丁</span><span class="tag">交叉试验</span><span class="tag">20只猫</span></div>
+    </article>
+    <article class="ref" data-g="A">
+      <div class="ref-top">
+        <div class="ref-no">A7</div>
+        <div class="ref-hd">
+          <h3>Using a human-centered, mixed methods approach to understand the patient waiting experience and its impact on medically underserved populations</h3>
+          <div class="ref-meta">BMC Health Services Research · 2022 · 22(1) · <span class="doi">DOI 10.1186/s12913-022-08792-8</span></div>
+          <div class="ref-au">Liao E.N., Chehab L.Z., Neville K., Liao J., Patel D., Sammann A. <span class="sep">·</span> UCSF / Stanford University / Thomas Jefferson University Hospital</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>「等待」是就医体验的主要痛点，但等待时间在流程各环节如何分布、对弱势人群影响多大，缺少细粒度量化。</p></div>
+        <div class="f"><span class="fk">方法</span><p>混合方法：精益方法做 96 次全程计时跟踪（从到院到离院逐环节记录），并以人为本设计（HCD）完成 43 次半结构化访谈。</p></div>
+        <div class="f"><span class="fk">数据</span><p>96 次流程计时观察 + 43 次访谈。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>患者平均 68.5% 的就诊总时长在等待；平均一次就诊 95.8 分钟，27% 超过 2 小时；候诊室平均等 24.4 分钟、诊室等 41.2 分钟；真正面对主诊医生仅占 19.7%。</p></div>
+      </div>
+      <div class="tags"><span class="tag">等待占比68.5%</span><span class="tag">96次计时</span><span class="tag">旅程量化</span></div>
+    </article></div>
+    </section>
+    <section class="gsec" id="gB">
+      <div class="ghead">
+        <div>
+          <div class="gcode">B · 需求成立</div>
+          <h2>宠物经济、社会群体与服务可及性</h2>
+          <p class="gdesc">回答「谁需要、需要到什么程度」——空巢青年、银发照护者与可及性缺口共同构成市场与伦理基础。</p>
+        </div>
+        <div class="gcount"><b>8</b><span>条</span></div>
+      </div>
+      <div class="reflist">
+    <article class="ref" data-g="B">
+      <div class="ref-top">
+        <div class="ref-no">B1</div>
+        <div class="ref-hd">
+          <h3>The State of Research on Human–Animal Relations: Implications for Human Health</h3>
+          <div class="ref-meta">Anthrozoös · 2019 · 32(2): 169–181 · <span class="doi">DOI 10.1080/08927936.2019.1569902</span></div>
+          <div class="ref-au">Wells D.L. <span class="sep">·</span> Queen&#x27;s University Belfast</div>
+        </div>
+        <div class="lvl lvl-ssci">SSCI 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>宠物对健康的正面证据已累积四十年，但其作用机制、边界条件与老年群体的特殊性仍不清晰。</p></div>
+        <div class="f"><span class="fk">方法</span><p>综述：分身体健康与心理健康两条线梳理人宠互动证据，重点覆盖心血管疾病与抑郁等现代社会高发问题，并单列老年人相关研究。</p></div>
+        <div class="f"><span class="fk">数据</span><p>1970 年代末以来的人宠关系与健康文献综述。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>把作用机制归为「陪伴、社交润滑、体力活动提升」三条路径；指出健康收益取决于人宠关系质量，而非单纯的「是否养宠」。</p></div>
+      </div>
+      <div class="tags"><span class="tag">人宠关系</span><span class="tag">健康机制</span><span class="tag">三条路径</span></div>
+    </article>
+    <article class="ref" data-g="B">
+      <div class="ref-top">
+        <div class="ref-no">B2</div>
+        <div class="ref-hd">
+          <h3>Quality of the Human–Animal Bond and Mental Wellbeing During a COVID-19 Lockdown</h3>
+          <div class="ref-meta">Anthrozoös · 2022 · 35(6): 847–866 · <span class="doi">DOI 10.1080/08927936.2022.2051935</span></div>
+          <div class="ref-au">Wells D.L., Clements M.A., Elliott L.J., Meehan E.S., Montgomery C.J., Williams G.A. <span class="sep">·</span> Queen&#x27;s University Belfast</div>
+        </div>
+        <div class="lvl lvl-ssci">SSCI 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>封控期心理健康普遍恶化，此时人宠依恋的质量是否会调节心理健康结果？此前少有研究关注「依恋质量」而非「是否养宠」。</p></div>
+        <div class="f"><span class="fk">方法</span><p>英国全国封控期在线问卷调查：社会人口学背景、养宠状态、依恋水平、以及抑郁/孤独/积极情绪等多个心理健康分量。</p></div>
+        <div class="f"><span class="fk">数据</span><p>封控期横断面在线问卷样本。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>心理健康收益与「人宠依恋质量」显著相关，而非仅与养宠状态相关——支持把「关系质量」而非「拥有宠物」作为设计目标。</p></div>
+      </div>
+      <div class="tags"><span class="tag">封控期</span><span class="tag">依恋质量</span><span class="tag">心理健康</span></div>
+    </article>
+    <article class="ref" data-g="B">
+      <div class="ref-top">
+        <div class="ref-no">B3</div>
+        <div class="ref-hd">
+          <h3>Barriers and Lack of Access to Veterinary Care in Canada 2022</h3>
+          <div class="ref-meta">Journal of Shelter Medicine and Community Animal Health · 2024 · 3 · <span class="doi">DOI 10.56771/jsmcah.v3.72</span></div>
+          <div class="ref-au">Jacobson L.S., Janke K.J., Probyn-Smith K., Stiefelmeyer K. <span class="sep">·</span> —</div>
+        </div>
+        <div class="lvl lvl-other">专业期刊（开放获取）</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>兽医服务可及性长期缺少全国性数据，障碍的类型、规模与关联因素不明。</p></div>
+        <div class="f"><span class="fk">方法</span><p>2022 年全国代表性在线调查（按地区、年龄、性别配额），英语与法语成年养宠人。</p></div>
+        <div class="f"><span class="fk">数据</span><p>n = 2 500。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>18%（440/2 500）过去 12 个月无法获得想要的预防性诊疗；12%（305）无法获得疾病诊疗；8%（195）无法获得急诊。首要障碍是「负担不起」（分别占 28% / 25% / 17%）与「约不到号」。</p></div>
+      </div>
+      <div class="tags"><span class="tag">n=2500</span><span class="tag">18%不可及</span><span class="tag">约不到号</span></div>
+    </article>
+    <article class="ref" data-g="B">
+      <div class="ref-top">
+        <div class="ref-no">B4</div>
+        <div class="ref-hd">
+          <h3>Veterinary access and communication barriers as predictors of owner stress among older adults</h3>
+          <div class="ref-meta">Frontiers in Veterinary Science · 2026 · 13: 1815971 · <span class="doi">DOI 10.3389/fvets.2026.1815971</span></div>
+          <div class="ref-au">Perley R.M. <span class="sep">·</span> California State University, Long Beach</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>50 岁以上人群的宠物照护嵌套在兽医服务系统中，但「就诊可及性与沟通障碍」是否独立构成主人压力源，此前少有检验。</p></div>
+        <div class="f"><span class="fk">方法</span><p>150 名 50 岁以上成年人问卷；分层回归，控制性别认同、教育、总体健康、就诊频率与宠物健康状况。</p></div>
+        <div class="f"><span class="fk">数据</span><p>n = 150（最终完整模型 n = 133）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>可及性与沟通障碍显著预测主人压力（B = 0.32, SE = 0.10, β = 0.25, p = 0.002）——说明「流程摩擦本身就是压力源」，且独立于宠物病情严重度。</p></div>
+      </div>
+      <div class="tags"><span class="tag">银发照护者</span><span class="tag">β=0.25</span><span class="tag">p=0.002</span></div>
+    </article>
+    <article class="ref" data-g="B">
+      <div class="ref-top">
+        <div class="ref-no">B5</div>
+        <div class="ref-hd">
+          <h3>Community Veterinary Medicine Programs: Pet Owners&#x27; Perceptions and Experiences</h3>
+          <div class="ref-meta">Frontiers in Veterinary Science · 2021 · 8: 678595 · <span class="doi">DOI 10.3389/fvets.2021.678595</span></div>
+          <div class="ref-au">Kogan L.R., Accornero V.H., Gelb E., Slater M.R. <span class="sep">·</span> ASPCA / Colorado State University</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>经济困难与结构性障碍使部分养宠人无法获得照护，社区型兽医服务（移动诊疗车、平价诊所）能否缓解、客户如何评价，缺少实证。</p></div>
+        <div class="f"><span class="fk">方法</span><p>对美国北卡罗来纳州两家社区兽医项目（Asheville Humane Society 移动诊疗车与平价诊所）的客户进行问卷调查。</p></div>
+        <div class="f"><span class="fk">数据</span><p>两家社区项目的客户问卷。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>研究专门把「沟通」与「尊重」作为社区兽医项目成功的两个「额外要素」加以考察——提示服务触点中的信息透明与态度是可设计的变量，而非仅靠技术能力。</p></div>
+      </div>
+      <div class="tags"><span class="tag">社区兽医</span><span class="tag">移动诊疗</span><span class="tag">沟通与尊重</span></div>
+    </article>
+    <article class="ref" data-g="B">
+      <div class="ref-top">
+        <div class="ref-no">B6</div>
+        <div class="ref-hd">
+          <h3>从「宠物」到「家人」：城市空巢青年拟亲缘关系生产与情感实践</h3>
+          <div class="ref-meta">中国青年研究 · 2026 · 2026(1): 82–91, 120</div>
+          <div class="ref-au">潘泽泉、黄燕 <span class="sep">·</span> 中南大学公共管理学院 / 中南大学社会学系</div>
+        </div>
+        <div class="lvl lvl-cssci">CSSCI 来源期刊</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>城市空巢青年为何把宠物建构为「家人」？这一拟亲缘关系的生成机制与情感实践路径尚未被充分揭示。</p></div>
+        <div class="f"><span class="fk">方法</span><p>网络民族志（2025 年 3—5 月在小红书、抖音、微博观察）+ 深度访谈 13 人，其中 6 人二次深访，滚雪球抽样，至理论饱和截止。</p></div>
+        <div class="f"><span class="fk">数据</span><p>13 位城市空巢青年养宠者 + 6 次二次深访；文中引用《2025 年中国宠物行业白皮书（消费报告）》：市场规模突破 3 000 亿元、城镇宠物超 1.2 亿只、90 后 41.2% / 00 后 25.6%。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>提出「赋形—进阶—维系」三阶段模型；超 90% 受访者使用「儿子/女儿/宝宝」等拟亲属称谓；宠物占据沙发、床等核心生活空间被解释为「家庭成员身份的空间化承认」——直接支撑「宠物窝必须进入家居核心区」的判断。</p></div>
+      </div>
+      <div class="tags"><span class="tag">空巢青年</span><span class="tag">拟亲缘</span><span class="tag">赋形-进阶-维系</span><span class="tag">90%拟亲属称谓</span></div>
+    </article>
+    <article class="ref" data-g="B">
+      <div class="ref-top">
+        <div class="ref-no">B7</div>
+        <div class="ref-hd">
+          <h3>基于服务设计理念的宠物医院空间设计研究——以博爱宠物医院空间设计为例</h3>
+          <div class="ref-meta">云南艺术学院硕士学位论文 · 2021 · 导师：王飚</div>
+          <div class="ref-au">齐文娅 <span class="sep">·</span> 云南艺术学院 设计学院</div>
+        </div>
+        <div class="lvl lvl-thesis">硕士学位论文 · 艺术设计</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>宠物医院空间多按医疗功能组织，宠物与主人的体验、行为心理与使用流线被忽略，导致「看病体验差」而非「医疗能力差」。</p></div>
+        <div class="f"><span class="fk">方法</span><p>服务设计理念导入空间设计：实地调研走访 + 调查问卷 + 访谈 + 资料归纳分析，结合玉溪博爱宠物医院实际项目做设计实践。</p></div>
+        <div class="f"><span class="fk">数据</span><p>单案例（玉溪博爱宠物医院）实地调研 + 问卷与访谈样本。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>提出「视觉环境—空间布局—语言/互动」三层叠加来增加无形服务；强调「前台—候诊—诊室」的明确流线是体验基础，并区分不同使用者的功能需求与行为心理。</p></div>
+      </div>
+      <div class="tags"><span class="tag">服务设计</span><span class="tag">宠物医院空间</span><span class="tag">单案例</span></div>
+    </article>
+    <article class="ref" data-g="B">
+      <div class="ref-top">
+        <div class="ref-no">B8</div>
+        <div class="ref-hd">
+          <h3>基于QFD与TRIZ的宠物医院候诊区家具设计</h3>
+          <div class="ref-meta">中南林业科技大学硕士学位论文 · 2024 · 导师：易菲</div>
+          <div class="ref-au">王欣彤 <span class="sep">·</span> 中南林业科技大学</div>
+        </div>
+        <div class="lvl lvl-thesis">硕士学位论文 · 艺术设计</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>宠物医院候诊区涉及宠物、饲主、医护人员多主体，需求多样化、差异化且相互交叉冲突；现有候诊家具只满足「基础等候」，未处理需求矛盾。</p></div>
+        <div class="f"><span class="fk">方法</span><p>QFD（质量功能展开）把用户需求量化并转化为设计要素、计算重要度排序；TRIZ 消解造型/功能/材质方面的技术矛盾；最后以二次访谈验证方案。</p></div>
+        <div class="f"><span class="fk">数据</span><p>线上问卷 + 线下用户访谈（饲主与院方双侧取样）+ 方案二次访谈验证。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>识别出饲主侧四类痛点「排队久、宠物易应激、座椅不适、异味重」，院方侧三类「秩序难维持、清洁量大、信息传达闭塞」；并从功能、色彩、造型、材质四维输出候诊家具方案。</p></div>
+      </div>
+      <div class="tags"><span class="tag">QFD+TRIZ</span><span class="tag">候诊家具</span><span class="tag">四类痛点</span></div>
+    </article></div>
+    </section>
+    <section class="gsec" id="gC">
+      <div class="ghead">
+        <div>
+          <div class="gcode">C · 方法成立</div>
+          <h2>模块化产品架构与可重构系统</h2>
+          <p class="gdesc">回答「怎么把舱体做成平台」——模块划分、共用性、接口与可重构的理论工具箱。</p>
+        </div>
+        <div class="gcount"><b>8</b><span>条</span></div>
+      </div>
+      <div class="reflist">
+    <article class="ref" data-g="C">
+      <div class="ref-top">
+        <div class="ref-no">C1</div>
+        <div class="ref-hd">
+          <h3>Development of Modular Product Architectures</h3>
+          <div class="ref-meta">Procedia CIRP · 2014 · 20: 120–125 · <span class="doi">DOI 10.1016/j.procir.2014.05.042</span></div>
+          <div class="ref-au">Schuh G., Rudolf S., Vogels T. <span class="sep">·</span> RWTH Aachen University（亚琛工业大学）</div>
+        </div>
+        <div class="lvl lvl-conf">EI / Scopus 会议论文</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>模块化产品架构本质是在「贴近客户需求的差异化」与「标准化带来的规模经济」之间取舍，但既有文献只处理模块划分等单点问题，缺少覆盖全步骤的开发方法。</p></div>
+        <div class="f"><span class="fk">方法</span><p>提出三阶段整体化方法：①需求与模块驱动梳理 → ②模块化架构设计 → ③落地与量产爬坡，兼顾产品内部依赖、生产工艺与市场要求。</p></div>
+        <div class="f"><span class="fk">数据</span><p>方法论文，基于亚琛工业大学与工业企业合作实践。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>把模块化明确定义为「差异化 × 标准化」的权衡问题，并给出可执行的三阶段流程——可直接作为本毕设「舱体模块划分」的方法骨架。</p></div>
+      </div>
+      <div class="tags"><span class="tag">模块化架构</span><span class="tag">三阶段</span><span class="tag">差异化×标准化</span></div>
+    </article>
+    <article class="ref" data-g="C">
+      <div class="ref-top">
+        <div class="ref-no">C2</div>
+        <div class="ref-hd">
+          <h3>Designing modular product architecture for optimal overall product modularity</h3>
+          <div class="ref-meta">Journal of Engineering Design · 2017 · 28(5): 293–316 · <span class="doi">DOI 10.1080/09544828.2017.1307949</span></div>
+          <div class="ref-au">Kashkoush M., ElMaraghy H. <span class="sep">·</span> University of Windsor</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>既有组件聚类类模块划分方法大多忽略产品结构的层级性，难以在全部层级上同时达到最优模块度。</p></div>
+        <div class="f"><span class="fk">方法</span><p>建立数学规划模型，在未知层级数量的前提下构造产品结构树，使各层级整体模块度最优；用遗传算法求解实际规模问题。</p></div>
+        <div class="f"><span class="fk">数据</span><p>数学建模 + 遗传算法求解算例。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>把「模块度」从单层指标扩展为层级结构指标，为「一套模组支撑多场景」提供了可计算的划分依据。</p></div>
+      </div>
+      <div class="tags"><span class="tag">层级模块度</span><span class="tag">遗传算法</span><span class="tag">结构树</span></div>
+    </article>
+    <article class="ref" data-g="C">
+      <div class="ref-top">
+        <div class="ref-no">C3</div>
+        <div class="ref-hd">
+          <h3>Modularity analysis and commonality design: a framework for the top-down platform and product family design</h3>
+          <div class="ref-meta">International Journal of Production Research · 2009 · 48(12): 3657–3680 · <span class="doi">DOI 10.1080/00207540902902598</span></div>
+          <div class="ref-au">Liu Z., Wong Y.S., Lee K.S. <span class="sep">·</span> National University of Singapore</div>
+        </div>
+        <div class="lvl lvl-sci">SCI Q1</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>市场高度碎片化时，平台化产品族如何同时获得「多样性生成」与「成本/时间效率」，缺少自上而下的系统框架。</p></div>
+        <div class="f"><span class="fk">方法</span><p>两阶段框架：①分析通用产品架构的外部变异，构建柔性产品族架构以容纳变化；②合理化共用性配置，完成模块实例化。</p></div>
+        <div class="f"><span class="fk">数据</span><p>框架构建 + 案例验证。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>把「模块化」与「共用性（commonality）」识别为两个可分别优化的杠杆——对应本设计的「接口标准化」与「核心舱共用」。</p></div>
+      </div>
+      <div class="tags"><span class="tag">产品族</span><span class="tag">平台</span><span class="tag">共用性</span></div>
+    </article>
+    <article class="ref" data-g="C">
+      <div class="ref-top">
+        <div class="ref-no">C4</div>
+        <div class="ref-hd">
+          <h3>Management of Product Architecture Modularity for Mass Customization: Modeling and Theoretical Considerations</h3>
+          <div class="ref-meta">IEEE Transactions on Engineering Management · 2007 · 54(1): 57–69 · <span class="doi">DOI 10.1109/tem.2006.889067</span></div>
+          <div class="ref-au">Mikkola J.H. <span class="sep">·</span> Copenhagen Business School</div>
+        </div>
+        <div class="lvl lvl-sci">SCI / SSCI Q1</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>大规模定制依赖模块化架构，但「模块化程度」如何度量、如何指导架构选择，缺少定量模型。</p></div>
+        <div class="f"><span class="fk">方法</span><p>提出「模块化函数（modularization function）」，并对假想产品架构进行模拟，考察模块化程度与定制成本的关系。</p></div>
+        <div class="f"><span class="fk">数据</span><p>模拟实验。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>模块化程度与定制成本之间存在可量化的函数关系——为「舱体模块数量 / 接口标准化程度」的经济性取舍提供依据。</p></div>
+      </div>
+      <div class="tags"><span class="tag">大规模定制</span><span class="tag">模块化函数</span><span class="tag">模拟</span></div>
+    </article>
+    <article class="ref" data-g="C">
+      <div class="ref-top">
+        <div class="ref-no">C5</div>
+        <div class="ref-hd">
+          <h3>Global Views on Modular Design Research: Linking Alternative Methods to Support Modular Product Family Concept Development</h3>
+          <div class="ref-meta">Journal of Mechanical Design · 2016 · 138(7) · <span class="doi">DOI 10.1115/1.4033654</span></div>
+          <div class="ref-au">Otto K., Hölttä-Otto K., Simpson T.W., Krause D., Ripperda S., Moon S.K. <span class="sep">·</span> Aalto University / Penn State / Hamburg University of Technology</div>
+        </div>
+        <div class="lvl lvl-sci">SCI Q1</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>过去十年模块化平台方法大量涌现，但各自孤立发展，难以比较与集成，工程团队不知该在什么阶段用什么方法。</p></div>
+        <div class="f"><span class="fk">方法</span><p>综述模块化与产品平台文献，提炼出 13 个通用平台设计步骤；再与多家企业的实际平台概念开发流程对照，形成通用序列，并把各类方法映射到对应步骤。</p></div>
+        <div class="f"><span class="fk">数据</span><p>文献综述 + 多企业流程对照。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>形成「13 步平台概念开发」通用序列——可作为本毕设模块化设计流程的现成骨架，避免流程缺环。</p></div>
+      </div>
+      <div class="tags"><span class="tag">13步流程</span><span class="tag">平台概念</span><span class="tag">方法映射</span></div>
+    </article>
+    <article class="ref" data-g="C">
+      <div class="ref-top">
+        <div class="ref-no">C6</div>
+        <div class="ref-hd">
+          <h3>Modular Design of Machine Tools to Facilitate Design for Disassembly and Remanufacturing</h3>
+          <div class="ref-meta">Procedia CIRP · 2014 · 15: 443–448 · <span class="doi">DOI 10.1016/j.procir.2014.06.085</span></div>
+          <div class="ref-au">Wang P., Liu Y., Ong S.K., Nee A.Y.C. <span class="sep">·</span> Northeastern University / National University of Singapore</div>
+        </div>
+        <div class="lvl lvl-conf">EI / Scopus 会议论文</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>模块化设计如何同时服务「可拆解」与「再制造」，缺少可操作的判据，模块边界往往只由造型或装配决定。</p></div>
+        <div class="f"><span class="fk">方法</span><p>提出面向再制造的模块化设计流程；从材料选择、再制造工艺性、使用与维护性能、经济效率、功能与物理可行性五方面建立拆解判据；用层次聚类构建相似度矩阵完成模块划分。</p></div>
+        <div class="f"><span class="fk">数据</span><p>五维判据体系 + 聚类算例。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>五维拆解判据把「模块边界」从造型问题升级为生命周期问题——支撑舱体「可清洗、可更换、可回收」的模块划分逻辑。</p></div>
+      </div>
+      <div class="tags"><span class="tag">DfD</span><span class="tag">再制造</span><span class="tag">五维判据</span></div>
+    </article>
+    <article class="ref" data-g="C">
+      <div class="ref-top">
+        <div class="ref-no">C7</div>
+        <div class="ref-hd">
+          <h3>Modular Reconfigurable Robotics</h3>
+          <div class="ref-meta">Annual Review of Control, Robotics, and Autonomous Systems · 2019 · 2: 63–88 · <span class="doi">DOI 10.1146/annurev-control-053018-023834</span></div>
+          <div class="ref-au">Seo J., Paik J., Yim M. <span class="sep">·</span> HKUST / EPFL / University of Pennsylvania</div>
+        </div>
+        <div class="lvl lvl-top">SCI Q1 · 顶刊综述</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>模块化可重构机器人（MRR）系统形态繁多，缺少统一的硬件分类法与关键技术盘点，难以判断何时该用模块化。</p></div>
+        <div class="f"><span class="fk">方法</span><p>综述：按硬件架构建立 MRR 分类法，梳理硬件与软件技术进展及遗留问题，最后给出开放挑战与未来方向。</p></div>
+        <div class="f"><span class="fk">数据</span><p>MRR 系统综述（分类法 + 技术盘点）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>明确指出模块化系统相对固定构型系统的核心优势是「通用性、鲁棒性、低成本」，适用于需要高灵活性的任务——这正是「一个舱体 + 多种移动模块/集群组合」的理论支点。</p></div>
+      </div>
+      <div class="tags"><span class="tag">MRR</span><span class="tag">分类法</span><span class="tag">通用性×鲁棒性</span></div>
+    </article>
+    <article class="ref" data-g="C">
+      <div class="ref-top">
+        <div class="ref-no">C8</div>
+        <div class="ref-hd">
+          <h3>Decoding modular reconfigurable robots: A survey on mechanisms and design</h3>
+          <div class="ref-meta">The International Journal of Robotics Research · 2024 · 44(5): 740–767 · <span class="doi">DOI 10.1177/02783649241283847</span></div>
+          <div class="ref-au">Liang G., Wu D., Tu Y., Lam T.L. <span class="sep">·</span> The Chinese University of Hong Kong, Shenzhen</div>
+        </div>
+        <div class="lvl lvl-top">SCI Q1 · 顶刊</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>MRR 的分类因形态与能力维度混杂而含混，缺少能统一描述「怎么拼、怎么动、能不能互换」的概念框架。</p></div>
+        <div class="f"><span class="fk">方法</span><p>1985—2023 年系统综述，提出以「连接件（connectors）—驱动器（actuators）—同质性（homogeneity）」三要素为核心的统一概念框架，并据此重排既有系统。</p></div>
+        <div class="f"><span class="fk">数据</span><p>近 40 年 MRR 文献系统综述。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>三要素框架把「能否拼接、如何驱动、模块是否同构」变成可判定的设计维度——直接支撑「集群化模组」的接口与互换性设计。</p></div>
+      </div>
+      <div class="tags"><span class="tag">连接件-驱动器-同质性</span><span class="tag">1985–2023</span><span class="tag">集群化</span></div>
+    </article></div>
+    </section>
+    <section class="gsec" id="gD">
+      <div class="ghead">
+        <div>
+          <div class="gcode">D · 载体成立</div>
+          <h2>移动模组、场域与公众接受度</h2>
+          <p class="gdesc">回答「底盘为什么只是选项之一」——地面/空中载体的能力边界与接受度约束。</p>
+        </div>
+        <div class="gcount"><b>7</b><span>条</span></div>
+      </div>
+      <div class="reflist">
+    <article class="ref" data-g="D">
+      <div class="ref-top">
+        <div class="ref-no">D1</div>
+        <div class="ref-hd">
+          <h3>Design and Performance Evaluation of a Modular Mobile Robot for Autonomous Hospital Logistics</h3>
+          <div class="ref-meta">IEEE Transactions on Automation Science and Engineering · 2026 · 23: 7748–7763 · <span class="doi">DOI 10.1109/tase.2026.3674356</span></div>
+          <div class="ref-au">Dei N.N., Gandah S., Spreafico G., Firrincieli A., Juliá Ros R., Solaz Estevan V., Soriano Á., Scotto Di Luzio F. <span class="sep">·</span> Robotnik（西班牙）/ Hospital Clínico San Carlos</div>
+        </div>
+        <div class="lvl lvl-sci">SCI Q1</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>医院内部物流既要自主运输，又要让被运输物「可识别、可监控、可更换」，单一整体式机器人难以兼顾。</p></div>
+        <div class="f"><span class="fk">方法</span><p>HOSBOT 系统 = 商用自主移动底盘 + 可定制无动力推车 SmartRack + 内置 RFID 的独立传感单元 SmartBox；给出机械、电气与软件三层接口设计。</p></div>
+        <div class="f"><span class="fk">数据</span><p>欧洲多家真实医院环境的 3 次试点验证（机械/电气/软件接口 + 任务执行性能）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>「底盘 + 可换载具 + 独立传感单元」的三层解耦，使同一底盘服务多种物资——与本设计「底盘只是移动模块之一、舱体才是主体」的判断结构完全一致。</p></div>
+      </div>
+      <div class="tags"><span class="tag">HOSBOT</span><span class="tag">三层解耦</span><span class="tag">3次医院试点</span></div>
+    </article>
+    <article class="ref" data-g="D">
+      <div class="ref-top">
+        <div class="ref-no">D2</div>
+        <div class="ref-hd">
+          <h3>The effect of appearance features of sidewalk autonomous delivery robot on perception of pedestrian</h3>
+          <div class="ref-meta">Scientific Reports · 2026 · Article 74160 · <span class="doi">DOI 10.1038/s41598-026-74160-9</span></div>
+          <div class="ref-au">Xu F., Liu D., Zhou C., Hu J., Zhang Z., Sun S. <span class="sep">·</span> North China University of Science and Technology / Yunnan Arts University / Ningbo University of Technology</div>
+        </div>
+        <div class="lvl lvl-sci">SCI Q1</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>人行道配送机器人（SADR）开始与行人共享公共空间，但其外观特征如何影响人的喜爱度、能力感、安全感与「存在接受度」，缺少实证。</p></div>
+        <div class="f"><span class="fk">方法</span><p>研究 1 用亲和图法把现有 SADR 外观归为「轮廓、比例、面部特征、配色」四类作为设计变量；研究 2 用 AI 生成视频 + 在线问卷（n = 100）测四维感知。</p></div>
+        <div class="f"><span class="fk">数据</span><p>n = 100 在线实验 + 亲和图分类结果。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>圆润轮廓与「具备面部特征」显著提升喜爱度与感知安全——为移动模块的「非威胁性造型语言」提供实证依据（对社区/公共场景尤为关键）。</p></div>
+      </div>
+      <div class="tags"><span class="tag">SADR</span><span class="tag">圆润轮廓</span><span class="tag">四维感知</span><span class="tag">n=100</span></div>
+    </article>
+    <article class="ref" data-g="D">
+      <div class="ref-top">
+        <div class="ref-no">D3</div>
+        <div class="ref-hd">
+          <h3>Assessment of readiness of a traffic environment for autonomous delivery robots</h3>
+          <div class="ref-meta">Frontiers in Future Transportation · 2023 · 4: 1102302 · <span class="doi">DOI 10.3389/ffutr.2023.1102302</span></div>
+          <div class="ref-au">Arntz E.M., van Duin J.H.R., van Binsbergen A.J., Tavasszy L.A., Klein T. <span class="sep">·</span> Rotterdam University of Applied Sciences / Delft University of Technology</div>
+        </div>
+        <div class="lvl lvl-other">新刊 · 开放获取</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>配送机器人能否落地不只取决于机器人本身，还取决于交通环境是否「准备好」，而这一准备度缺少评估方法。</p></div>
+        <div class="f"><span class="fk">方法</span><p>提出 roboreadiness 概念模型，含两大支柱：机器人在该交通环境中的性能表现，与社会接受度；用真实场景实验、专家访谈与问卷校准框架。</p></div>
+        <div class="f"><span class="fk">数据</span><p>真实场景试验 + 专家访谈 + 问卷。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>落地条件被拆为「物理基础设施」与「社会接受」两条，缺一不可——提示本毕设必须同时处理「载体」与「场域（社区/住宅/聚会空间）」。</p></div>
+      </div>
+      <div class="tags"><span class="tag">roboreadiness</span><span class="tag">双支柱</span><span class="tag">场域</span></div>
+    </article>
+    <article class="ref" data-g="D">
+      <div class="ref-top">
+        <div class="ref-no">D4</div>
+        <div class="ref-hd">
+          <h3>The acceptance of civil drones in Germany</h3>
+          <div class="ref-meta">CEAS Aeronautical Journal · 2020 · 11(3): 665–676 · <span class="doi">DOI 10.1007/s13272-020-00447-w</span></div>
+          <div class="ref-au">Eißfeldt H., Vogelpohl V., Stolz M., Papenfuß A., Biella M., Belz J., Kügler D. <span class="sep">·</span> DLR（德国宇航中心）/ infas</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>民用无人机在日常生活中的可见度快速上升，但公众如何看待这一发展缺少代表性数据。</p></div>
+        <div class="f"><span class="fk">方法</span><p>德国全国代表性调查，分析年龄、性别、居住地、技术兴趣与知识水平等因素的影响，并收集对「无人机」一词的自由联想与担忧。</p></div>
+        <div class="f"><span class="fk">数据</span><p>全国代表性样本（含自由联想与担忧项）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>总体态度「中性偏正面」；但对不同应用（救援、配送、载人）的接受度显著分化——说明把无人机作为移动模块之一，需要按应用场景分别论证。</p></div>
+      </div>
+      <div class="tags"><span class="tag">无人机</span><span class="tag">代表性调查</span><span class="tag">场景分化</span></div>
+    </article>
+    <article class="ref" data-g="D">
+      <div class="ref-top">
+        <div class="ref-no">D5</div>
+        <div class="ref-hd">
+          <h3>The public acceptance of drones – Challenges for advanced aerial mobility (AAM)</h3>
+          <div class="ref-meta">Transportation Research Procedia · 2022 · 66: 80–88 · <span class="doi">DOI 10.1016/j.trpro.2022.12.009</span></div>
+          <div class="ref-au">Eißfeldt H., Biella M. <span class="sep">·</span> DLR（德国宇航中心）</div>
+        </div>
+        <div class="lvl lvl-conf">Scopus 会议论文</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>先进空中交通（AAM）的公众接受度长期受限，其瓶颈究竟是技术、噪声还是心理，缺少归纳。</p></div>
+        <div class="f"><span class="fk">方法</span><p>汇总多项实证调查结果，分析不同无人机应用的接受度、总体担忧（尤其噪声）与「邻避（NIMBY）」效应。</p></div>
+        <div class="f"><span class="fk">数据</span><p>多项调查数据的二次汇总。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>民用无人机接受度通常在 50% 左右；即便支持包裹配送的居民，也常表示不愿其飞越自家屋顶，NIMBY 效应得到确认——「空中移动模块」必须直面噪声与「家门口」心理。</p></div>
+      </div>
+      <div class="tags"><span class="tag">50%接受度</span><span class="tag">NIMBY</span><span class="tag">噪声</span></div>
+    </article>
+    <article class="ref" data-g="D">
+      <div class="ref-top">
+        <div class="ref-no">D7</div>
+        <div class="ref-hd">
+          <h3>Animal Interaction with Autonomous Mobility Systems: Designing for Multi-Species Coexistence</h3>
+          <div class="ref-meta">Proceedings of the 17th International Conference on Automotive User Interfaces and Interactive Vehicular Applications (AutomotiveUI &#x27;25) · 2025 · pp. 164–179 · <span class="doi">DOI 10.1145/3744333.3747834</span></div>
+          <div class="ref-au">Tran T.T.M., Yu X., Hoggenmueller M., Parker C., Schmitt P., Berrio Perez J.S., Worrall S., Tomitsch M. <span class="sep">·</span> University of Sydney / Monash University 等（预印本 arXiv:2507.16258）</div>
+        </div>
+        <div class="lvl lvl-conf">ACM 会议 · AutomotiveUI &#x27;25</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>自主移动系统越来越多地与动物共享空间（城市宠物到野生动物），但其设计几乎只围绕人展开，对非人物种如何感知、回应与受影响了解有限。</p></div>
+        <div class="f"><span class="fk">方法</span><p>多方法：范围综述 45 篇文章 + 网络民族志（39 条 YouTube 视频、11 个 Reddit 讨论）+ 8 位专家访谈，在 ACI 与「more-than-human design」脉络下展开。</p></div>
+        <div class="f"><span class="fk">数据</span><p>三源混合证据：45 篇文献 / 50 条网络材料（39 视频 + 11 讨论）/ 8 位专家。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>归纳出五类关切：物理影响（碰撞、漏检）、行为影响（回避、应激）、可及性（尤其工作犬）、伦理与法规、城市扰动；并据此提出面向多物种共存的设计与政策方向。</p></div>
+      </div>
+      <div class="tags"><span class="tag">AutomotiveUI&#x27;25</span><span class="tag">45篇综述</span><span class="tag">多物种共存</span><span class="tag">五类关切</span></div>
+    </article>
+    <article class="ref" data-g="D">
+      <div class="ref-top">
+        <div class="ref-no">D6</div>
+        <div class="ref-hd">
+          <h3>Service robots in healthcare: Toward a healthcare service robot acceptance model (sRAM)</h3>
+          <div class="ref-meta">Technology in Society · 2025 · 82: 102932 · <span class="doi">DOI 10.1016/j.techsoc.2025.102932</span></div>
+          <div class="ref-au">Lim W.M., Mohamed Jasim K., Malathi A. <span class="sep">·</span> Sungkyunkwan University / VIT University / Swinburne University of Technology</div>
+        </div>
+        <div class="lvl lvl-ssci">SSCI Q1</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>医疗场景引入服务机器人，其「信任」与「使用」由哪些感知维度驱动，需要有别于通用技术接受模型的解释。</p></div>
+        <div class="f"><span class="fk">方法</span><p>以服务机器人接受模型（sRAM）与 S-O-R 框架为基础；在线问卷 n = 398；用 PLS-SEM（SmartPLS）检验功能、社会、情感、机器人特征四类感知。</p></div>
+        <div class="f"><span class="fk">数据</span><p>n = 398 在线问卷，PLS-SEM 建模。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>功能性（易用）、情感性（焦虑、愉悦）、社会性（互动性、在场感）显著影响信任与使用；而「有用性」本身不显著——说明情绪与在场感比功能清单更决定接受。</p></div>
+      </div>
+      <div class="tags"><span class="tag">n=398</span><span class="tag">PLS-SEM</span><span class="tag">情感×社会性</span></div>
+    </article></div>
+    </section>
+    <section class="gsec" id="gE">
+      <div class="ghead">
+        <div>
+          <div class="gcode">E · 流程成立</div>
+          <h2>服务设计与服务蓝图方法</h2>
+          <p class="gdesc">回答「服务怎么被设计出来」——蓝图、旅程图、协同设计与产品服务系统。</p>
+        </div>
+        <div class="gcount"><b>6</b><span>条</span></div>
+      </div>
+      <div class="reflist">
+    <article class="ref" data-g="E">
+      <div class="ref-top">
+        <div class="ref-no">E1</div>
+        <div class="ref-hd">
+          <h3>Service Blueprinting: A Practical Technique for Service Innovation</h3>
+          <div class="ref-meta">California Management Review · 2008 · 50(3): 66–94 · <span class="doi">DOI 10.2307/41166446</span></div>
+          <div class="ref-au">Bitner M.J., Ostrom A.L., Morgan F.N. <span class="sep">·</span> Arizona State University</div>
+        </div>
+        <div class="lvl lvl-top">SSCI Q1 · 管理学顶刊</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>服务是流动的、实时的、由顾客/员工/技术共同生产的，几乎没有静态物理属性；以「产品」为中心的传统创新与原型技法，用在服务上往往失效。</p></div>
+        <div class="f"><span class="fk">方法</span><p>提出服务蓝图（service blueprinting）技法：以客户体验为锚，用图层把前台可见动作、后台动作、支持流程、物理证据与失败点一次性可视化。</p></div>
+        <div class="f"><span class="fk">数据</span><p>跨行业真实案例（含多类服务企业实践）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>把「可见线、互动线、失败点」变成可绘制的图层结构——是本毕设「服务流程设计」部分最标准、最易被答辩认可的工具。</p></div>
+      </div>
+      <div class="tags"><span class="tag">服务蓝图</span><span class="tag">可见线</span><span class="tag">失败点</span></div>
+    </article>
+    <article class="ref" data-g="E">
+      <div class="ref-top">
+        <div class="ref-no">E2</div>
+        <div class="ref-hd">
+          <h3>Leveraging service design for healthcare transformation: toward people-centered, integrated, and technology-enabled healthcare systems</h3>
+          <div class="ref-meta">Journal of Service Management · 2020 · 31(5): 889–909 · <span class="doi">DOI 10.1108/josm-11-2019-0332</span></div>
+          <div class="ref-au">Patrício L., Sangiorgi D., Mahr D., Čaić M., Kalantari S., Sundar S. <span class="sep">·</span> Politecnico di Milano / Aalto University / University of Utah</div>
+        </div>
+        <div class="lvl lvl-ssci">SSCI Q1</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>医疗系统同时受人口结构压力与经济约束，又存在「不够以人为本、照护碎片化、技术嵌入缓慢」三重问题，服务设计能贡献什么尚不明确。</p></div>
+        <div class="f"><span class="fk">方法</span><p>概念研究：先剖析医疗系统挑战，再梳理服务设计的理论基础，建立「以人为本—转化性—服务系统」三层框架，配以医疗领域服务设计研究案例。</p></div>
+        <div class="f"><span class="fk">数据</span><p>概念框架 + 案例说明。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>提出「以人为本 + 技术赋能 + 系统整合」三线并进的研究议程——与本设计「舱体（物）+ Agent（技术）+ 医院流程（系统）」的三元结构一一对应。</p></div>
+      </div>
+      <div class="tags"><span class="tag">医疗服务转型</span><span class="tag">三层框架</span><span class="tag">研究议程</span></div>
+    </article>
+    <article class="ref" data-g="E">
+      <div class="ref-top">
+        <div class="ref-no">E3</div>
+        <div class="ref-hd">
+          <h3>Reporting and conducting patient journey mapping research in healthcare: A scoping review</h3>
+          <div class="ref-meta">Journal of Advanced Nursing · 2022 · 79(1): 83–100 · <span class="doi">DOI 10.1111/jan.15479</span></div>
+          <div class="ref-au">Davies E.L., Bulto L.N., Walsh A., Pollock D., Langton V.M., Laing R.E., Graham A., Arnold-Chamney M. <span class="sep">·</span> University of Adelaide / Flinders University</div>
+        </div>
+        <div class="lvl lvl-sci">SCI / SSCI Q1</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>患者旅程地图（PJM）在医疗中被大量使用，但「到底该怎么做、怎么做才算规范」缺少统一认识。</p></div>
+        <div class="f"><span class="fk">方法</span><p>按 JBI 指南做范围综述；2021 年 7 月检索 Medline、Embase、Emcare、PsycINFO、Scopus、Web of Science、DOAJ、Informit、ProQuest 等；双人筛选并提取数据。</p></div>
+        <div class="f"><span class="fk">数据</span><p>纳入 81 篇文献。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>76.5%（62 篇）为 2015 年后发表，说明方法近十年才爆发；但做法高度多样、报告普遍不符合既有规范——毕设若用旅程地图，必须自建规范（时间轴 + 触点 + 情绪曲线 + 证据来源）。</p></div>
+      </div>
+      <div class="tags"><span class="tag">81篇</span><span class="tag">76.5%近十年</span><span class="tag">报告不规范</span></div>
+    </article>
+    <article class="ref" data-g="E">
+      <div class="ref-top">
+        <div class="ref-no">E4</div>
+        <div class="ref-hd">
+          <h3>State-of-the-art in product-service systems</h3>
+          <div class="ref-meta">Proceedings of the Institution of Mechanical Engineers, Part B · 2007 · 221(10): 1543–1552 · <span class="doi">DOI 10.1243/09544054jem858</span></div>
+          <div class="ref-au">Baines T.S., Lightfoot H.W., Evans S., Neely A., Greenough R., Peppard J., Roy R., Shehab E. <span class="sep">·</span> Cranfield University</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录 · 高被引（2 600+）</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>产品服务系统（PSS）概念分散、边界模糊，企业不知如何从「卖产品」转向「产品+服务一体化交付」。</p></div>
+        <div class="f"><span class="fk">方法</span><p>文献临床式综述：对 PSS 相关文献分类，界定概念、追溯起源与特征、列举应用、收益与障碍，汇总可用工具与方法，并提出未来研究挑战。</p></div>
+        <div class="f"><span class="fk">数据</span><p>PSS 文献综述（被引 2 600+，领域奠基性综述）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>把「产品 + 服务一体化交付」确立为差异化与可持续的竞争路径——支撑本项目从「卖一台舱体」转向「卖一套照护服务」的商业模式论证。</p></div>
+      </div>
+      <div class="tags"><span class="tag">PSS</span><span class="tag">一体化交付</span><span class="tag">商业模式</span></div>
+    </article>
+    <article class="ref" data-g="E">
+      <div class="ref-top">
+        <div class="ref-no">E5</div>
+        <div class="ref-hd">
+          <h3>Experience-based Co-design and Healthcare Improvement: Realizing Participatory Design in the Public Sector</h3>
+          <div class="ref-meta">The Design Journal · 2015 · 18(2): 227–248 · <span class="doi">DOI 10.2752/175630615x14212498964312</span></div>
+          <div class="ref-au">Donetto S., Pierri P., Tsianakas V., Robert G. <span class="sep">·</span> King&#x27;s College London / Mind</div>
+        </div>
+        <div class="lvl lvl-other">AHCI / Scopus 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>经验导向协同设计（EBCD）在公共部门落地时，患者与医护之间的角色与权力关系如何被重塑，实践中的挑战少有反思性总结。</p></div>
+        <div class="f"><span class="fk">方法</span><p>对多个 EBCD 项目的实施与本地化改编进行反思性分析，讨论协同设计过程如何被既有权力关系塑造、又如何反向改变它。</p></div>
+        <div class="f"><span class="fk">数据</span><p>多项目案例的反思性分析。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>EBCD 的关键不在工具包，而在「重新协商角色与权力」——提示本毕设的用户研究不能只做问卷，需让饲主、医护、宠物照护者共同参与定义流程。</p></div>
+      </div>
+      <div class="tags"><span class="tag">EBCD</span><span class="tag">协同设计</span><span class="tag">权力关系</span></div>
+    </article>
+    <article class="ref" data-g="E">
+      <div class="ref-top">
+        <div class="ref-no">E6</div>
+        <div class="ref-hd">
+          <h3>An integrated patient journey mapping tool for embedding quality in healthcare service reform</h3>
+          <div class="ref-meta">Journal of Decision Systems · 2016 · 25(sup1): 354–368 · <span class="doi">DOI 10.1080/12460125.2016.1187394</span></div>
+          <div class="ref-au">McCarthy S., O&#x27;Raghallaigh P., Woodworth S., Lim Y.L., Kenny L.C., Adam F. <span class="sep">·</span> University College Cork / INFANT Centre</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>医疗受大量规范约束（诊疗协议、器械认证、数据保护），既有旅程地图难以同时满足「合规、绩效改进、患者体验」三重目标。</p></div>
+        <div class="f"><span class="fk">方法</span><p>以人为本的设计研究：开发整合式患者旅程地图工具，使多学科从业者可在同一张图上同时标注规范约束、绩效指标与体验痛点。</p></div>
+        <div class="f"><span class="fk">数据</span><p>真实医疗项目中的工具开发与试用。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>把「规范 / 绩效 / 体验」三条约束画进同一张图——可直接迁移为「宠物就诊旅程图」模板，把 GB/T 45295 的环节要求叠加到体验曲线上。</p></div>
+      </div>
+      <div class="tags"><span class="tag">整合式旅程图</span><span class="tag">三重约束</span></div>
+    </article></div>
+    </section>
+    <section class="gsec" id="gF">
+      <div class="ghead">
+        <div>
+          <div class="gcode">F · 交互成立</div>
+          <h2>动物—计算机交互与智能宠物产品</h2>
+          <p class="gdesc">回答「宠物如何成为第一用户」——能动性、状态感知与智能硬件采纳。</p>
+        </div>
+        <div class="gcount"><b>6</b><span>条</span></div>
+      </div>
+      <div class="reflist">
+    <article class="ref" data-g="F">
+      <div class="ref-top">
+        <div class="ref-no">F1</div>
+        <div class="ref-hd">
+          <h3>Animal-computer interaction: a manifesto</h3>
+          <div class="ref-meta">interactions (ACM) · 2011 · 18(4): 69–73 · <span class="doi">DOI 10.1145/1978822.1978836</span></div>
+          <div class="ref-au">Mancini C. <span class="sep">·</span> The Open University</div>
+        </div>
+        <div class="lvl lvl-top">ACM 会刊 · 领域奠基</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>动物长期被卷入机器与计算机交互，但其视角极少驱动「为动物而设计」的技术，导致对动物用户与技术目的的双重负面影响。</p></div>
+        <div class="f"><span class="fk">方法</span><p>宣言式立场论文：论证把动物—计算机交互（ACI）确立为学科的必要性、可行性与潜在收益（改善跨物种关系、深化动物认知研究、提升生产的经济与伦理可持续性）。</p></div>
+        <div class="f"><span class="fk">数据</span><p>立场论文（无实验样本），提出 ACI 研究议程。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>确立「动物作为用户（animal as user）」的设计伦理起点——本设计「宠物是第一用户、人才是第二用户」的立场由此有据可引。</p></div>
+      </div>
+      <div class="tags"><span class="tag">ACI</span><span class="tag">动物为用户</span><span class="tag">设计伦理</span></div>
+    </article>
+    <article class="ref" data-g="F">
+      <div class="ref-top">
+        <div class="ref-no">F2</div>
+        <div class="ref-hd">
+          <h3>Animal Welfare, Agency, and Animal–Computer Interaction</h3>
+          <div class="ref-meta">Animals · 2025 · 15(2): 219 · <span class="doi">DOI 10.3390/ani15020219</span></div>
+          <div class="ref-au">Browning H., Veit W. <span class="sep">·</span> University of Southampton / University of Reading</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>动物福利讨论越来越强调「能动性（agency）」——动物能否按自身需求做出选择并控制环境；ACI 能否以及在何种限度内增强圈养动物的能动性，尚缺分析。</p></div>
+        <div class="f"><span class="fk">方法</span><p>概念分析：沿「选择与控制、认知挑战、社会互动」三条路径考察 ACI 如何提升能动性，并讨论其局限。</p></div>
+        <div class="f"><span class="fk">数据</span><p>概念论证 + 文献支撑。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>把「选择权与控制感」确立为可设计的福利指标——支撑舱体内部「可躲避 / 可观察 / 可互动」的多区位设计，而不是一个封闭盒子。</p></div>
+      </div>
+      <div class="tags"><span class="tag">agency</span><span class="tag">选择与控制</span><span class="tag">三条路径</span></div>
+    </article>
+    <article class="ref" data-g="F">
+      <div class="ref-top">
+        <div class="ref-no">F3</div>
+        <div class="ref-hd">
+          <h3>Dog Behavior Recognition Based on Multimodal Data from a Camera and Wearable Device</h3>
+          <div class="ref-meta">Applied Sciences · 2022 · 12(6): 3199 · <span class="doi">DOI 10.3390/app12063199</span></div>
+          <div class="ref-au">Kim J., Moon N. <span class="sep">·</span> Hoseo University</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>单一数据源（仅视频或仅传感器）监测犬行为时噪声大、识别精度不稳。</p></div>
+        <div class="f"><span class="fk">方法</span><p>融合摄像头视频（目标检测）与可穿戴传感器数据：视频定位犬只与运动区域，传感器提取影响行为识别的特征，再用 CNN-LSTM 融合模型识别 7 类行为；对比 FasterRCNN / YOLOv3 / YOLOv4。</p></div>
+        <div class="f"><span class="fk">数据</span><p>视频 + 传感器多模态数据集；7 类行为标注；三组检测模型对比。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>多模态融合显著优于单模态，CNN-LSTM 表现最佳，YOLOv4 检测率与识别精度最高——为舱内「状态感知 + 应激预警」提供了可直接落地的技术栈。</p></div>
+      </div>
+      <div class="tags"><span class="tag">YOLOv4</span><span class="tag">CNN-LSTM</span><span class="tag">7类行为</span></div>
+    </article>
+    <article class="ref" data-g="F">
+      <div class="ref-top">
+        <div class="ref-no">F4</div>
+        <div class="ref-hd">
+          <h3>What Drives IoT-Based Smart Pet Appliances Usage Intention? The Perspective of the Unified Theory of Acceptance and Use of Technology Model</h3>
+          <div class="ref-meta">International Journal of Interactive Multimedia and Artificial Intelligence · 2024 · 8(7): 5–14 · <span class="doi">DOI 10.9781/ijimai.2024.03.001</span></div>
+          <div class="ref-au">Chen C-C., Lin C-P. <span class="sep">·</span> National Chung Hsing University</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>智能宠物家电市场快速扩张，但养宠人为何采用、哪些因素最关键，缺少理论化解释。</p></div>
+        <div class="f"><span class="fk">方法</span><p>以 UTAUT 为主框架，整合品牌信任、感知价值与感知愉悦；线上社交平台发放问卷，做信效度检验、验证性因子分析与结构方程建模。</p></div>
+        <div class="f"><span class="fk">数据</span><p>线上问卷样本 + CFA + SEM 假设检验。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>绩效期望、努力期望、便利条件均正向影响使用意愿；社会影响不直接显著（仅间接）——说明宠物智能硬件靠「好用 + 省事」取胜，而非社交炫耀，功能叙事应围绕「减轻照护负担」。</p></div>
+      </div>
+      <div class="tags"><span class="tag">UTAUT</span><span class="tag">感知愉悦</span><span class="tag">采用意愿</span></div>
+    </article>
+    <article class="ref" data-g="F">
+      <div class="ref-top">
+        <div class="ref-no">F5</div>
+        <div class="ref-hd">
+          <h3>服务设计思维下宠物健康关怀的智能产品设计研究</h3>
+          <div class="ref-meta">成都大学硕士学位论文 · 2024 · DOI: 10.27917/d.cnki.gcxdy.2024.000020 · <span class="doi">DOI 10.27917/d.cnki.gcxdy.2024.000020</span></div>
+          <div class="ref-au">张珊 <span class="sep">·</span> 成都大学</div>
+        </div>
+        <div class="lvl lvl-thesis">硕士学位论文 · 艺术设计</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>宠物智能产品普遍存在「关怀角度单一、造型同质化严重、占地面积大、与家居环境融合不洽」等问题，且宠物因病被遗弃现象频发。</p></div>
+        <div class="f"><span class="fk">方法</span><p>服务设计思维 + 模块化设计方法：从宠物日常用品切入，把健康检测传感器集成进监测设备，配套 App 输出实时数据与健康报告；以服务流程管理宠物日常。</p></div>
+        <div class="f"><span class="fk">数据</span><p>养宠人群现状与需求调研（宠物心理/生理 + 养宠者需求）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>明确用「模块化」解决「占地大、与家居不融合」的问题——与本毕设「舱体模块化 + 家居融合」的路径同源，可作为国内同类研究的直接参照。</p></div>
+      </div>
+      <div class="tags"><span class="tag">服务设计</span><span class="tag">模块化</span><span class="tag">家居融合</span></div>
+    </article>
+    <article class="ref" data-g="F">
+      <div class="ref-top">
+        <div class="ref-no">F6</div>
+        <div class="ref-hd">
+          <h3>智能宠物喂养产品设计与研究</h3>
+          <div class="ref-meta">湖北工业大学硕士学位论文 · 2022 · 导师：苏晨</div>
+          <div class="ref-au">彭欣颖 <span class="sep">·</span> 湖北工业大学</div>
+        </div>
+        <div class="lvl lvl-thesis">硕士学位论文（万方收录 · 知网未见）</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>城市化与工作压力下，宠物独处时的喂养、安全与情绪破坏成为负担；现有智能宠物产品功能单一、缺乏需求优先级依据。</p></div>
+        <div class="f"><span class="fk">方法</span><p>问卷获取需求后用主成分分析（PCA）筛选代表性因素，用模糊层次分析（FAHP）计算权重，再用 FBS 模型把需求映射到功能、行为与结构。</p></div>
+        <div class="f"><span class="fk">数据</span><p>用户问卷 + 需求权重计算（PCA / FAHP / FBS 集成流程）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>权重排序显示「食水供应、视频监控、远程互动」为最重要指标，「位置追踪、行为阻止、报警」次之——可直接作为舱体内置功能的优先级依据。</p></div>
+      </div>
+      <div class="tags"><span class="tag">PCA+FAHP+FBS</span><span class="tag">需求权重</span><span class="tag">功能优先级</span></div>
+    </article></div>
+    </section>
+    <section class="gsec" id="gG">
+      <div class="ghead">
+        <div>
+          <div class="gcode">G · 合规与可持续</div>
+          <h2>国家标准、循环经济与空间适应性</h2>
+          <p class="gdesc">回答「凭什么合规、凭什么长久」——国标环节对齐、模块化生命周期与家居融合。</p>
+        </div>
+        <div class="gcount"><b>3</b><span>条</span></div>
+      </div>
+      <div class="reflist">
+    <article class="ref" data-g="G">
+      <div class="ref-top">
+        <div class="ref-no">G1</div>
+        <div class="ref-hd">
+          <h3>GB/T 45295-2025《宠物诊疗机构诊疗服务指南》</h3>
+          <div class="ref-meta">中华人民共和国国家标准（推荐性） · 2025 · 2025-01-24 发布 / 2025-08-01 实施</div>
+          <div class="ref-au">主要起草：魏仁生、董轶、郑家三、李晋飞、张弼 等 <span class="sep">·</span> 归口：全国伴侣动物（宠物）标准化技术委员会（SAC/TC 541）；主管：农业农村部；起草：新瑞鹏宠物医疗集团等</div>
+        </div>
+        <div class="lvl lvl-std">国家标准 · 现行</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>宠物诊疗机构长期粗放发展，科室设施设备配置、环境条件与服务流程缺少统一规范，服务质量不可比、不可考核。</p></div>
+        <div class="f"><span class="fk">方法</span><p>国家标准：给出科室设施设备配置与环境条件建议，并对前台、诊室、药房、化验室、影像室、手术室、住院部、处置室逐区给出服务指导；采用「基础配置 + 专科要求」模式。</p></div>
+        <div class="f"><span class="fk">数据</span><p>标准文本 12 页；据官方解读材料拆解为 16 个诊疗服务关键环节（从接诊到康复）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>首次以国家标准形式把「诊疗服务」拆成可考核的环节与设施配置，2025-08-01 起实施（推荐性，非强制）——毕设的服务流程应对齐其环节，这是「面向真实产业标准做设计」最硬的依据。</p></div>
+      </div>
+      <div class="tags"><span class="tag">国家标准</span><span class="tag">16环节</span><span class="tag">2025-08-01实施</span></div>
+    </article>
+    <article class="ref" data-g="G">
+      <div class="ref-top">
+        <div class="ref-no">G2</div>
+        <div class="ref-hd">
+          <h3>Product design and business model strategies for a circular economy</h3>
+          <div class="ref-meta">Journal of Industrial and Production Engineering · 2016 · 33(5): 308–320 · <span class="doi">DOI 10.1080/21681015.2016.1172124</span></div>
+          <div class="ref-au">Bocken N.M.P., de Pauw I., Bakker C., van der Grinten B. <span class="sep">·</span> University of Cambridge / Delft University of Technology</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录 · 高被引（6 500+）</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>企业从线性经济转向循环经济时，缺少「产品设计策略」与「商业模式策略」的对应清单，设计师与战略制定者各自为战。</p></div>
+        <div class="f"><span class="fk">方法</span><p>在 Stahel 的基础上提出「减缓（slowing）/ 闭合（closing）/ 收窄（narrowing）资源循环」框架，并配套列出产品设计策略、商业模式策略与决策示例。</p></div>
+        <div class="f"><span class="fk">数据</span><p>框架构建 + 企业策略示例（被引 6 500+）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>模块化、可升级、可修复被归入「减缓资源循环」策略——为「舱体长寿命 + 模块替换 + 部件回收」提供可持续性论证与商业叙事。</p></div>
+      </div>
+      <div class="tags"><span class="tag">循环经济</span><span class="tag">减缓循环</span><span class="tag">可升级</span></div>
+    </article>
+    <article class="ref" data-g="G">
+      <div class="ref-top">
+        <div class="ref-no">G3</div>
+        <div class="ref-hd">
+          <h3>Housing Design: Furniture or Fixtures? Accommodating Change through Technological and Typological Innovation</h3>
+          <div class="ref-meta">Buildings · 2023 · 13(7): 1862 · <span class="doi">DOI 10.3390/buildings13071862</span></div>
+          <div class="ref-au">Daglio L., Ginelli E., Vignati G. <span class="sep">·</span> Politecnico di Milano</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>住宅需适应家庭结构与工作模式的快速变化，同时要兼顾可负担与可持续；而「固定装修（fixtures）」与「可动家具（furniture）」的边界与整合方式并不清晰。</p></div>
+        <div class="f"><span class="fk">方法</span><p>综合文献综述 + 20 世纪建筑案例分析，解读住宅设计中固定件与家具的整合逻辑，提炼原则、潜力与障碍。</p></div>
+        <div class="f"><span class="fk">数据</span><p>文献综述 + 历史与当代案例。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>提出「固定件—家具一体化」整合系统的设计原则——对应本设计「宠物窝既是家具、又是设备、又是接口基座」的三重身份定位。</p></div>
+      </div>
+      <div class="tags"><span class="tag">固定件×家具</span><span class="tag">适应性住宅</span><span class="tag">一体化</span></div>
+    </article></div>
+    </section>
+    <section class="gsec" id="gH">
+      <div class="ghead">
+        <div>
+          <div class="gcode">H · 场景扩容</div>
+          <h2>日常照护、福利标准与非医疗情境</h2>
+          <p class="gdesc">回答「除了看病，它平时怎么活」——福利范式、居家环境、住房约束与人宠共居空间。这一组是本次范围调整后新增的主线，不是补充。</p>
+        </div>
+        <div class="gcount"><b>7</b><span>条</span></div>
+      </div>
+      <div class="reflist">
+    <article class="ref" data-g="H">
+      <div class="ref-top">
+        <div class="ref-no">H1</div>
+        <div class="ref-hd">
+          <h3>Updating Animal Welfare Thinking: Moving beyond the “Five Freedoms” towards “A Life Worth Living”</h3>
+          <div class="ref-meta">Animals · 2016 · 6(3): 21 · <span class="doi">DOI 10.3390/ani6030021</span></div>
+          <div class="ref-au">Mellor D.J. <span class="sep">·</span> Massey University（新西兰）</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录 · 高被引（800+）</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>「五大自由」长期主导动物福利思考，但「免于……」被误读为可以绝对达成；且它只覆盖负面体验，无法表达「生活本身是否值得过」。</p></div>
+        <div class="f"><span class="fk">方法</span><p>理论重构：以近二十年动物福利生物学证据为基础，论证痛苦、饥渴、不适等负向体验在生理上无法彻底消除、只能被暂时中和，因此福利目标应从「消除负面」转向「提升整体生活体验」。</p></div>
+        <div class="f"><span class="fk">数据</span><p>概念论证 + 福利科学文献综述（被引 800 余次，是福利范式转向的代表文献）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>提出「A Life Worth Living（值得过的一生）」作为福利目标——把评价尺度从「有没有病」改为「日常体验的整体质量」，这正是「日常照护」在学理上成立的前提。</p></div>
+      </div>
+      <div class="tags"><span class="tag">五大自由</span><span class="tag">值得过的一生</span><span class="tag">福利范式转向</span></div>
+    </article>
+    <article class="ref" data-g="H">
+      <div class="ref-top">
+        <div class="ref-no">H2</div>
+        <div class="ref-hd">
+          <h3>Is quality of life a useful concept for companion animals?</h3>
+          <div class="ref-meta">Animal Welfare · 2007 · 16(S1): 55–65 · <span class="doi">DOI 10.1017/s0962728600031730</span></div>
+          <div class="ref-au">Taylor K.D., Mills D.S. <span class="sep">·</span> University of Lincoln</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>「生活质量（QoL）」在兽医语境里被频繁使用，但直接套用人类健康相关生活质量（HRQoL）量表，未检验其对动物是否成立。</p></div>
+        <div class="f"><span class="fk">方法</span><p>概念分析：梳理人类 HRQoL 的构成，讨论将其迁移到伴侣动物时的价值与困难，指出人类定义依赖「个体对自身生活状态的主观评价」，而动物无法自评。</p></div>
+        <div class="f"><span class="fk">数据</span><p>概念与测量方法的批判性综述。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>指出 QoL 若要用于动物，必须以「代理评估 + 可观察指标」重建，并覆盖身体、社会与心理功能三个维度——为本设计「舱内状态感知」提供了指标框架的来源。</p></div>
+      </div>
+      <div class="tags"><span class="tag">QoL</span><span class="tag">代理评估</span><span class="tag">三维功能</span></div>
+    </article>
+    <article class="ref" data-g="H">
+      <div class="ref-top">
+        <div class="ref-no">H3</div>
+        <div class="ref-hd">
+          <h3>Quality of life assessment in companion animals: what, why, who, when and how</h3>
+          <div class="ref-meta">Companion Animal · 2018 · 23(5): 264–268 · <span class="doi">DOI 10.12968/coan.2018.23.5.264</span></div>
+          <div class="ref-au">Belshaw Z. <span class="sep">·</span> University of Nottingham</div>
+        </div>
+        <div class="lvl lvl-other">专业期刊</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>QoL 评估在临床中被当作例行话术，但「评什么、谁来评、什么时候评、怎么评」缺少可操作规范，且常被窄化为健康状态。</p></div>
+        <div class="f"><span class="fk">方法</span><p>方法综述：辨析 QoL 与「幸福（happiness）」的近似关系，梳理犬猫 QoL 的多种评估工具，并强调评估应同时指向「现状判断」与「改善路径」。</p></div>
+        <div class="f"><span class="fk">数据</span><p>工具与方法综述（面向执业人员）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>明确 QoL 评估「应涵盖健康之外的生活面向」——为「日常照护舱」把监测指标从生理扩展到行为与情绪提供了直接依据。</p></div>
+      </div>
+      <div class="tags"><span class="tag">QoL 评估</span><span class="tag">超越健康</span><span class="tag">犬猫</span></div>
+    </article>
+    <article class="ref" data-g="H">
+      <div class="ref-top">
+        <div class="ref-no">H4</div>
+        <div class="ref-hd">
+          <h3>Environmental Aspects of Domestic Cat Care and Management: Implications for Cat Welfare</h3>
+          <div class="ref-meta">The Scientific World Journal · 2016 · 2016: 6296315 · <span class="doi">DOI 10.1155/2016/6296315</span></div>
+          <div class="ref-au">Stella J.L., Croney C.C. <span class="sep">·</span> Purdue University</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>猫是饲养量最大的伴侣动物，但其环境需求在家庭中「经常未被满足」——而这种缺失与研究机构、收容所里的问题高度同构。</p></div>
+        <div class="f"><span class="fk">方法</span><p>综述：梳理家猫的常见环境问题与人猫互动要点，覆盖空间、资源分配、躲藏与抓挠需求、气味与噪音等环境维度。</p></div>
+        <div class="f"><span class="fk">数据</span><p>犬猫行为与环境福利文献综述；美国猫数量结构（家养 8 600 万、流浪 7 000 万、收容 200–300 万）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>把「家庭环境本身」确立为福利的第一现场：猫的需求不是在看病时才出现，而是每天都在被空间满足或剥夺——日常场景因此不是「补充」，而是主战场。</p></div>
+      </div>
+      <div class="tags"><span class="tag">居家环境</span><span class="tag">猫福利</span><span class="tag">环境需求</span></div>
+    </article>
+    <article class="ref" data-g="H">
+      <div class="ref-top">
+        <div class="ref-no">H5</div>
+        <div class="ref-hd">
+          <h3>Pet-Friendly for Whom? An Analysis of Pet Fees in Texas Rental Housing</h3>
+          <div class="ref-meta">Frontiers in Veterinary Science · 2021 · 8: 767149 · <span class="doi">DOI 10.3389/fvets.2021.767149</span></div>
+          <div class="ref-au">Applebaum J.W., Horecka K., Loney L., Graham T.M. <span class="sep">·</span> University of Florida / Humane World for Animals</div>
+        </div>
+        <div class="lvl lvl-sci">SCIE 收录</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>低收入养宠人难以租到可负担住房，而「宠物友好」房源又在租金之外加收宠物费，这一负担的空间与人群分布缺少实证。</p></div>
+        <div class="f"><span class="fk">方法</span><p>抓取德州人口最多的 20 个城市的在线租房挂牌，与美国社区调查（ACS）普查区数据配对，分析宠物费负担的经济与族裔空间分布。</p></div>
+        <div class="f"><span class="fk">数据</span><p>20 个城市的租房挂牌 + ACS 普查区数据配对。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>越便宜的「宠物友好」房源越可能额外收取宠物费；按普查区平均收入折算后，低收入社区负担显著更重——说明「养宠的日常成本」是结构性的，不是个人选择。</p></div>
+      </div>
+      <div class="tags"><span class="tag">宠物友好住房</span><span class="tag">宠物费</span><span class="tag">空间不平等</span></div>
+    </article>
+    <article class="ref" data-g="H">
+      <div class="ref-top">
+        <div class="ref-no">H6</div>
+        <div class="ref-hd">
+          <h3>Symbiotic spatiality in domestic interiors: A spatial model for human-animal cohabitation</h3>
+          <div class="ref-meta">Journal of Design for Resilience in Architecture and Planning · 2026 · 7(1): 21–36 · <span class="doi">DOI 10.47818/drarch.2026.v7i1201</span></div>
+          <div class="ref-au">Yurttaş N.B. <span class="sep">·</span> Biruni University</div>
+        </div>
+        <div class="lvl lvl-other">新刊 · 开放获取</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>住宅室内一直按「人」的空间逻辑组织，动物进入家庭后，建筑回应往往只做功能性的「腾个位置」，而没有重新考虑室内空间组织本身。</p></div>
+        <div class="f"><span class="fk">方法</span><p>提出「共生空间模型（Symbiotic Spatial Model）」作为分析框架，把后人类主义空间论述转译为可操作的三层结构，用以检验当动物被视为「空间行动者」而非「被安置的占用者」时，室内如何重组。</p></div>
+        <div class="f"><span class="fk">数据</span><p>理论建构 + 空间模型分析框架。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>把宠物从「被安置物」重新定义为「空间行动者」——这直接支撑舱体设计不应是「给宠物一个盒子」，而应是与家居空间互相让步的分区关系。</p></div>
+      </div>
+      <div class="tags"><span class="tag">人宠共居</span><span class="tag">共生空间</span><span class="tag">空间行动者</span></div>
+    </article>
+    <article class="ref" data-g="H">
+      <div class="ref-top">
+        <div class="ref-no">H7</div>
+        <div class="ref-hd">
+          <h3>Pet Feeding Practices: A Survey of Dog and Cat Owners’ Current Feeding Practices, Attitudes, and Motivations Within the UK</h3>
+          <div class="ref-meta">Pets · 2025 · 2(2): 20 · <span class="doi">DOI 10.3390/pets2020020</span></div>
+          <div class="ref-au">Hunter A.R., Murison P.J. <span class="sep">·</span> University of Glasgow</div>
+        </div>
+        <div class="lvl lvl-other">新刊 · 开放获取</div>
+      </div>
+      <div class="four">
+        <div class="f"><span class="fk">问题</span><p>喂什么、怎么喂是养宠人每天都要做的决策，但真实喂养实践、态度与动机缺少系统性调查。</p></div>
+        <div class="f"><span class="fk">方法</span><p>英国养宠人在线问卷：喂养方式、选购关注点、购买渠道、主人人口学与宠物基本信息。</p></div>
+        <div class="f"><span class="fk">数据</span><p>520 份问卷，覆盖 682 只犬猫（572 犬 / 110 猫）。</p></div>
+        <div class="f f-key"><span class="fk">核心数据</span><p>多数主人每日两次、用标准食盆喂食，且主要在网上获取营养信息与购买——「一天两次、固定食盆」这一高度稳定的日常节律，正是舱体喂食模组需要嵌入的真实行为基线。</p></div>
+      </div>
+      <div class="tags"><span class="tag">n=520</span><span class="tag">682只犬猫</span><span class="tag">喂养节律</span></div>
+    </article></div>
+    </section>
+  <div id="empty" style="display:none;text-align:center;color:var(--tx3);font-size:13px;padding:40px 0">没有匹配的文献，换个关键词试试。</div>
+</div></section>
+
+<!-- 资源 -->
+<section class="blk" id="res"><div class="wrap">
+  <div class="sh"><div class="row"><span class="no">05</span><h2>数据与方法资源</h2></div>
+    <p>写进开题报告「研究基础与资料准备」一节的清单，可直接引用。</p></div>
+  <table class="res">
+    <thead><tr><th>类别</th><th>名称</th><th>在本毕设中的用途</th><th>备注</th></tr></thead>
+    <tbody><tr><td><span class='rc'>国家标准</span></td><td class='rn'>GB/T 45295-2025《宠物诊疗机构诊疗服务指南》</td><td>推荐性国标；是服务流程对齐最权威的依据，16 个环节可直接映射到旅程图</td><td class='ry'>2025-08-01 实施</td></tr><tr><td><span class='rc'>国家标准</span></td><td class='rn'>GB/T 45204-2025《宠物经营场所环境清洁与消毒指南》</td><td>舱体内部清洁消毒等级、消毒剂选型与记录要求</td><td class='ry'>2025-08-01 实施</td></tr><tr><td><span class='rc'>指南</span></td><td class='rn'>AAFP/ISFM Feline-Friendly Handling Guidelines（2011）</td><td>抓握、运输、诊室操作的最低标准</td><td class='ry'>A1</td></tr><tr><td><span class='rc'>指南</span></td><td class='rn'>2022 ISFM/AAFP Cat Friendly Veterinary Environment Guidelines</td><td>候诊/住院空间的环境参数与分区原则</td><td class='ry'>A3</td></tr><tr><td><span class='rc'>国际标准</span></td><td class='rn'>IATA《活体动物运输规则》(LAR)</td><td>航空箱最小尺寸与通风要求的国际口径</td><td class='ry'>尺寸校核</td></tr><tr><td><span class='rc'>行业报告</span></td><td class='rn'>《2025 年中国宠物行业白皮书（消费报告）》</td><td>市场规模、宠物数量、养宠人群代际结构</td><td class='ry'>产业论证</td></tr><tr><td><span class='rc'>方法工具</span></td><td class='rn'>服务蓝图（Bitner 2008）/ 旅程地图（Davies 2022）</td><td>流程可视化与触点梳理的标准图层</td><td class='ry'>E1 / E3</td></tr><tr><td><span class='rc'>方法工具</span></td><td class='rn'>13 步平台概念开发（Otto 2016）</td><td>模块化设计流程骨架</td><td class='ry'>C5</td></tr><tr><td><span class='rc'>数据库</span></td><td class='rn'>Google Scholar · OpenAlex · Crossref · CNKI · 万方 · NAPSTIC · NCPSSD</td><td>检索与元数据核验来源</td><td class='ry'>见页脚</td></tr></tbody>
+  </table>
+</div></section>
+
+<!-- 建议 -->
+<section class="blk" id="ideas"><div class="wrap">
+  <div class="sh"><div class="row"><span class="no">06</span><h2>四个可落地的开题方向</h2></div>
+    <p>按「与本项目契合度 × 可验证性」排序。五星方向建议作为主线，三星方向可作为备选或第二章的一节。</p></div>
+  <div class="ideas"><div class="idea"><div class="stars">★★★★★</div><h4>方向一：舱体平台的三级模块体系与接口族</h4>
+        <p>把「核心舱（恒温/降噪/气味/避光）+ 功能模组（监测、消毒、喂食、隔离）+ 移动模组（底盘车 / 无人机挂架 / 人力推车 / 固定基座）」定义成三级模块族，输出接口规格（机械锁止、供电、数据）与模块组合矩阵。</p><div class="rchips"><span class="rchip">C1</span><span class="rchip">C2</span><span class="rchip">C5</span><span class="rchip">C8</span><span class="rchip">D1</span></div></div><div class="idea"><div class="stars">★★★★★</div><h4>方向二：三场景的模组配置与服务蓝图</h4>
+        <p>社区宠物医院候诊舱 / 居家宠物窝 / 聚会宠物休息区（集群）三场景，各自给出「模组配置表 + 服务蓝图 + 触点清单」，并把 GB/T 45295 的 16 个环节映射到旅程图上。</p><div class="rchips"><span class="rchip">E1</span><span class="rchip">E3</span><span class="rchip">E6</span><span class="rchip">G1</span><span class="rchip">B7</span></div></div><div class="idea"><div class="stars">★★★★☆</div><h4>方向三：以「应激曲线」为核心的验证方法</h4>
+        <p>用 A5 的行为指标 + A7 的计时方法，建立「应激—等待—干预」三轴评估：在候诊舱内做对照实验，量化舱体对犬猫应激行为占比与主人焦虑的改善。</p><div class="rchips"><span class="rchip">A5</span><span class="rchip">A6</span><span class="rchip">A7</span><span class="rchip">F3</span></div></div><div class="idea"><div class="stars">★★★☆☆</div><h4>方向四：集群化模组的公共空间接受度</h4>
+        <p>针对聚会/社区场景，研究多舱体同时在场时的空间占位、噪声与责任归属，用 D2 的外观变量与 D3 的 roboreadiness 框架做接受度实验。</p><div class="rchips"><span class="rchip">D2</span><span class="rchip">D3</span><span class="rchip">D5</span><span class="rchip">C7</span></div></div></div>
+
+  <div class="concl" style="margin-top:22px">
+    <h3>总体结论</h3>
+    <ol>
+      <li><b>痛点是真的，而且被量化过。</b>候诊室是犬猫应激的高发场（2/3 犬、28.9% 高应激），且主人系统性低估——这意味着「用户自己不会主动提出这个需求」，设计必须替他们发现。</li>
+      <li><b>「模块化」不是造型语言，是一套可计算的架构方法。</b>差异化×标准化的权衡、层级模块度、共用性、13 步平台流程、连接件—驱动器—同质性三要素——这些才是答辩时能撑住「模块化」三个字的东西。</li>
+      <li><b>底盘降级在文献上是站得住的。</b>医院物流的 HOSBOT 已经证明「底盘 + 可换载具 + 独立传感」三层解耦优于整体式；而无人机接受度仅约 50% 且有邻避效应，正好说明为什么不能只押一种载体。</li>
+      <li><b>标准依据很硬，但要说准性质。</b>GB/T 45295-2025 把诊疗服务拆成 16 个环节并于 2025-08-01 实施——注意它是<b>推荐性</b>国标，不是强制标准，答辩时说「对齐国标环节」比说「符合强制要求」稳得多。</li>
+      <li><b>最值得做的那件事，是「连续环境」。</b>所有现有研究都把应激干预放在诊所内或药瓶里，没有人做「从家门口到诊室」这一段连续空间。这就是这个毕设的位置。</li>
+    </ol>
+  </div>
+</div></section>
+
+<!-- 核验 -->
+<section class="blk" id="verify"><div class="wrap">
+  <div class="sh"><div class="row"><span class="no">07</span><h2>核验记录</h2></div>
+    <p>核验对象就是<strong>本文件</strong>：从页面中解析出全部条目卡片，逐条回查权威源，再核对每条「核心数据」里的数字能否回溯到原文摘要。</p></div>
+
+  <div class="vgrid">
+    <div class="stat"><div class="ic">▣ 条目</div><b>52</b><span>本轮全部核验</span></div>
+    <div class="stat"><div class="ic">▤ DOI</div><b>47</b><span>可解析（含 ChinaDOI）</span></div>
+    <div class="stat"><div class="ic">✓ 撤稿</div><b>0</b><span>OpenAlex 批量查询</span></div>
+    <div class="stat"><div class="ic">✎ 修正</div><b>1</b><span>表述与元数据</span></div>
+  </div>
+
+  <div class="vbox">
+    <h4>一、四类异常：3 个是误报，1 个是真问题</h4>
+    <ul class="vlist">
+      <li><b>C6 / F4 作者名被 Crossref 并写</b>——登记为「PengjiaWang」「Chen Chen」，属出版方元数据瑕疵，本文件写法正确。</li>
+      <li><b>F1 题名相似度偏低</b>——Crossref 条目漏了副标题「a manifesto」，本文件用完整印刷题名。</li>
+      <li><b>F5 的 DOI 在 Crossref 查不到</b>——它属 ChinaDOI 体系，解析至 chndoi.org 后题名、作者张珊、注册时间 2024-07-02 全部吻合。</li>
+      <li><b>B5 曾把「研究考察了什么」写成「研究发现什么」</b>——原文是研究者<em>专门考察</em>沟通与尊重两个额外要素，原表述属过度解读，已改写。</li>
+    </ul>
+    <p class="q">新增的 H 组 7 条同样经 Crossref 逐条比对卷期页，作者机构按 OpenAlex 登记值回填。结论：无虚构文献、无撤稿。元数据层面 4 处偏差（C1 卷号、C3 卷期、C4 首作者、C7 年份）在构建阶段即被拦下，交付版本已是正确值。</p>
+  </div>
+
+  <div class="vbox" style="margin-top:12px">
+    <h4>二、内容层：38 条实证数据的数字回溯</h4>
+    <p>把每条「核心数据」里的百分比、小数与整数抽出来，逐个回到原文摘要中查找，防止「文献是真的、但被读错了」。</p>
+    <p class="q">36 条完全命中；2 条为工具误报（B3 摘要写作“Eighteen per cent”，E6 的「45295」是本文件主动加的国标交叉引用）。所有数字均可回溯，无编造、无张冠李戴。</p>
+  </div>
+
+  <div class="vbox" style="margin-top:12px">
+    <h4>三、时效层：核对预印本与正式发表版本</h4>
+    <p>用 arXiv 比对时发现 <b>D7</b>（Tran 等，动物与自主移动系统）在 arXiv 上是 2507.16258 预印本，但已于 2025 年 9 月正式发表于 <b>AutomotiveUI ’25</b>（pp. 164–179）。本文件引的是正式版，不是预印本。</p>
+    <p>同时检索「模块化宠物舱」「兽医服务机器人」等关键词，arXiv 上没有任何同类工作——这反向支持了空白二与空白三的判断。</p>
+  </div>
+
+  <div class="vbox" style="margin-top:12px">
+    <h4>四、中文文献：已登录知网（CNKI）逐条回查</h4>
+    <ul class="vlist">
+      <li><b>B8 王欣彤</b>——以「宠物医院候诊区家具」检索，全库仅 <b>2 条</b>，第 1 条题名与本文献逐字一致。</li>
+      <li><b>B7 齐文娅</b>——以「博爱宠物医院空间设计」检索共 <b>2 条</b>，第 1 条题名逐字一致。</li>
+      <li><b>B6 潘泽泉、黄燕</b>——以「城市空巢青年拟亲缘」检索共 <b>2 条</b>，第 1 条逐字一致；并下载全文 PDF，首页显示《中国青年研究》<b>01/2026</b>、起始页 <b>82</b>、作者潘泽泉／黄燕，全文 11 页（82–91 正文 + 120 页续），与著录页码完全吻合。</li>
+      <li><b>F5 张珊</b>——以「宠物健康关怀的智能产品设计」检索共 <b>4 条</b>，第 1 条题名逐字一致。</li>
+      <li><b>F6 彭欣颖</b>——以完整题名、「宠物喂养产品设计」「智能宠物喂养」「彭欣颖 宠物喂养」四种方式检索<b>均未命中</b>。该学位论文未被知网收录（知网学位论文库仅收评优论文），现存记录来自万方／NAPSTIC 题录，故本条级别标注为「万方收录 · 知网未见」。</li>
+    </ul>
+    <p class="q">五条中文文献中四条获知网直接印证；仅 F6 属"数据库收录范围"差异，非文献不存在。答辩若被追问，可直接说明收录库不同。</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div class="frow">
+  <div>
+    <b>爱诊 Meroy · 模块化宠物移动照护系统 —— 文献综述报告 v1.0</b><br>
+    支撑作品集项目一「爱诊：窝诊一体式代诊机器人」的毕业设计深化 · 检索与核验：2026-12-03
+  </div>
+  <div style="text-align:right">
+    数据源：Google Scholar · OpenAlex · Crossref · CNKI · 万方 · NAPSTIC · NCPSSD · 全国标准信息公共服务平台<br>
+    核验方式：DOI 逐条解析 + Crossref 元数据比对 + OpenAlex 撤稿标记 + 数字回溯 + arXiv 时效比对<br>
+    说明：标注「硕士学位论文」的条目为国内学位论文，未分配 DOI；GB/T 为标准文献。
+  </div>
+</div></div></footer>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
+  var refs = Array.prototype.slice.call(document.querySelectorAll('.ref'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.gsec'));
+  var empty = document.getElementById('empty');
+  var curG = 'all';
+
+  function apply(){
+    var kw = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    refs.forEach(function(r){
+      var okG = (curG === 'all' || r.dataset.g === curG);
+      var okK = !kw || r.textContent.toLowerCase().indexOf(kw) > -1;
+      var on = okG && okK;
+      r.style.display = on ? '' : 'none';
+      if(on) shown++;
+    });
+    secs.forEach(function(s){
+      var any = Array.prototype.slice.call(s.querySelectorAll('.ref')).some(function(r){ return r.style.display !== 'none'; });
+      s.style.display = any ? '' : 'none';
+    });
+    empty.style.display = shown ? 'none' : '';
+  }
+
+  q.addEventListener('input', apply);
+  pills.forEach(function(p){
+    p.addEventListener('click', function(){
+      pills.forEach(function(x){ x.classList.remove('on'); });
+      p.classList.add('on');
+      curG = p.dataset.g === 'all' ? 'all' : p.dataset.g.trim();
+      apply();
+    });
+  });
+})();
+</script>
+</body>
+</html>
